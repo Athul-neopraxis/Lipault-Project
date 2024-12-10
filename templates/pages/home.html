@@ -25,47 +25,22 @@ blog:
         {{> components/common/alert/alert-info message}}
     {{/each}}
 
-<div class="main full">
+<div class="main full cm-bundle-builder-wrapper">
     <h1>You may also like</h1>
 
-    {{#each categories}}
-    {{#if id "113"}} 
-        {{#if children}}
-            <div class="subcategory-list">
-                {{#each children}}
-                    {{#unless @first}}
-                        <div class="subcategory-item">
-                            {{#if image.data}} 
-                                <img src="{{getImage image}}" alt="{{image.alt}}" class="subcategory-image">
-                            {{else}}
-                                <p>No image available</p>
-                            {{/if}}
-                            <h3 class="subcategory-name">{{name}}</h3>
-
-                            {{#if children}}
-                                <div class="nested-subcategory-list">
-                                    {{#each children}}
-                                    {{#if @index "1"}}
-                                        <div class="nested-subcategory-item">
-                                            {{#if image.data}} 
-                                                <img src="{{getImage image}}" alt="{{image.alt}}" class="nested-subcategory-image">
-                                            {{else}}
-                                                <p>No image available</p>
-                                            {{/if}}
-                                            <h4 class="nested-subcategory-name">{{name}}</h4>
-                                        </div>
-                                    {{/if}}
-                                    {{/each}}
-                                </div>
-                            {{/if}}
-                        </div>
-                    {{/unless}}
-                {{/each}}
+    <div class="row">
+        {{#each categories}}
+        {{#unless @first}} 
+          <div class="columns small-12 large-3">
+            <div class="category-item">
+              <img src="{{getImage image}}" alt="{{name}}" class="category-image">
+              <h2 class="category-name">{{name}}</h2>
             </div>
-        {{/if}}
-    {{/if}}
-{{/each}}
-
+          </div>
+        {{/unless}}
+        {{/each}}
+      </div>
+      
 
 
     {{#if products.featured}}
