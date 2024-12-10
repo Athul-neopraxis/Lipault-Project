@@ -26,20 +26,44 @@ blog:
     {{/each}}
 
 <div class="main full cm-bundle-builder-wrapper">
-    <h1>You may also like</h1>
+    <p class="you-may-also-like-text">You may also like</p>
 
-    <div class="row">
+    <div class="row you-may-also-like-section">
         {{#each categories}}
-        {{#unless @first}} 
-          <div class="columns small-12 large-3">
-            <div class="category-item">
-              <img src="{{getImage image}}" alt="{{name}}" class="category-image">
-              <h2 class="category-name">{{name}}</h2>
+          {{#unless @first}} 
+            <div class="columns small-6 large-3">
+              <div class="category-item">
+                <a href="{{url}}">
+                  <img src="{{getImage image}}" alt="{{name}}" class="category-image">
+                  <h2 class="category-name">{{name}}  ></h2>
+                </a>
+              </div>
             </div>
-          </div>
-        {{/unless}}
+          {{/unless}}
+      
+          {{#each children}}
+            {{#if id "28"}}
+              <div class="columns small-6 large-3">
+                <div class="category-item">
+                    <a href="{{url}}">
+                  <img src="{{getImage image}}" alt="{{name}}" class="category-image">
+                  <h2 class="category-name">{{name}}  ></h2>
+                </a>
+                </div>
+              </div>
+            {{/if}}
+          {{/each}}
         {{/each}}
+        <div class="columns small-6 large-3">
+            <div  class="ink-lab">
+                <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
+                    <img src="\assets\img\Ink lab.jpg" alt="Ink lab" class="ink-lab-image">
+                    <h2 class="category-name">in-store event  ></h2>
+                </a>
+            </div>
+        </div>
       </div>
+      
       
 
 
