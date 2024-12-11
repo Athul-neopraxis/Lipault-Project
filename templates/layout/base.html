@@ -56,6 +56,21 @@
     'carouselActiveDotAriaLabel' (lang 'carousel.active_dot_aria_label')}}
     {{~inject 'carouselContentAnnounceMessage' (lang
     'carousel.content_announce_message')}}
+
+    <style>
+        input:focus,
+        button:focus,
+        textarea:focus,
+        select:focus,
+        details:focus,
+        [href]:focus,
+        [tabindex]:not([tabindex="-1"]):focus,
+        [contenteditable="true"]:focus,
+        input:focus+label {
+            outline: none !important;
+            outline-offset: none !important;
+        }
+    </style>
   </head>
   <body>
     <svg
