@@ -1,16 +1,18 @@
-body{
+body {
   overflow-x: hidden;
 }
 
 .cm-bundle-builder-wrapper {
-  width: 98.6vw;
-  margin-left: calc(-50vw + 50%);
+  width: 94.6vw;
+  margin-left: calc(-48vw + 50%);
   padding: 13px;
   overflow-x: hidden;
 }
 
-.category-image, .ink-lab-image{
-    border-radius: 10px;
+.category-image,
+.ink-lab-image {
+  border-radius: 10px;
+  height: 405px;
 }
 
 .category-name {
@@ -25,7 +27,7 @@ a {
   border: unset;
 }
 
-a:hover{
+a:hover {
   text-decoration: underline;
 }
 
@@ -36,13 +38,12 @@ a:hover{
 }
 
 .you-may-also-like-text {
-    color: #1a1616;
-    font-family: Poppins, Helvetica, Arial, sans-serif;
-    font-size: 35px;
-    font-style: normal;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.2;
-    margin-left: 25px;
+  color: #1a1616;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-size: 35px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin-left: 25px;
 }
-
