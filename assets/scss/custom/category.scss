@@ -1,3 +1,7 @@
+body{
+  overflow-x: hidden;
+}
+
 .cm-bundle-builder-wrapper {
   width: 98.6vw;
   margin-left: calc(-50vw + 50%);
@@ -19,6 +23,10 @@
 a {
   text-decoration: none;
   border: unset;
+}
+
+a:hover{
+  text-decoration: underline;
 }
 
 .you-may-also-like-section {

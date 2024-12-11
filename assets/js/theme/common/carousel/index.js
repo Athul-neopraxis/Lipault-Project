@@ -1,7 +1,6 @@
 import 'slick-carousel';
 
 import {
-    activatePlayPauseButton,
     analizeSlides,
     arrowAriaLabling,
     dotsSetup,

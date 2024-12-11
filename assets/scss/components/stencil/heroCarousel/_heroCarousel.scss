@@ -234,3 +234,11 @@
 .heroCarousel-action {
     margin: spacing("single") 0 0;
 }
+
+.heroCarousel .slick-dots {
+    bottom: 7.5rem;
+    left: 35rem;
+    display: flex !important;
+    justify-content: center;
+    gap: 10px;
+}
