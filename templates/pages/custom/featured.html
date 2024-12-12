@@ -26,6 +26,7 @@
         {{lang 'common.login_for_pricing'}}
     {{/or}}"
 >
+<div class="featured-card-container">
     {{#if category}}
         <div class="product-category" data-test-info-type="productSubcategory">
             {{#each category}}
@@ -37,7 +38,7 @@
             {{/each}}
         </div>
     {{/if}}
-        
+<div class="image-container">
     <figure class="featured-card-figure">
         {{#if stock_level '===' 0}}
             {{#if theme_settings.pdp_sold_out_label '===' ''}}
@@ -79,7 +80,7 @@
             <div class="card-img-container">
                 {{> components/common/responsive-img
                     image=image
-                    class="card-image"
+                    class="featured-card-image"
                     fallback_size=theme_settings.productgallery_size
                     lazyload=theme_settings.lazyload_mode
                     default_image=theme_settings.default_image_product
@@ -87,7 +88,7 @@
             </div>
         </a>
 
-        
+    </div> 
     </figure>
     <div class="card-body" data-product-name="{{name}}">
         <div class="color-variants-container">
@@ -131,6 +132,6 @@
             </button>
         </div>
     </div>
-    
+</div>
     
 </article>
