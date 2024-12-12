@@ -2,12 +2,12 @@ body {
   overflow-x: hidden;
 }
 
-.cm-bundle-builder-wrapper {
-  width: 94.6vw;
-  margin-left: calc(-48vw + 50%);
-  padding: 13px;
-  overflow-x: hidden;
-}
+// .cm-bundle-builder-wrapper {
+//   width: 100vw;
+//   margin-left: calc(-51vw + 50%);
+//   padding: 20px;
+//   overflow-x: hidden;
+// }
 
 .category-image,
 .ink-lab-image {
@@ -47,3 +47,60 @@ a:hover {
   line-height: 1.2;
   margin-left: 25px;
 }
+
+.carousel-play-pause-button{
+    display:none !important;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      overflow-x: auto; /* Allow horizontal scrolling on smaller devices */
+    }
+  
+    .cm-bundle-builder-wrapper {
+      width: 100%; /* Use full width */
+      margin-left: 0; /* Remove negative margin */
+      padding: 10px; /* Adjust padding */
+    }
+  
+    .category-image,
+    .ink-lab-image {
+      height: 250px; /* Reduce image height for smaller screens */
+    }
+  
+    .category-name {
+      font-size: 18px; /* Reduce font size */
+      margin-top: 8px; /* Adjust margin */
+    }
+  
+    .you-may-also-like-section {
+      margin: 5px; /* Adjust section margin */
+      max-width: 100%; /* Allow content to stretch */
+    }
+  
+    .you-may-also-like-text {
+      font-size: 24px; /* Adjust text size for readability */
+      margin-left: 10px; /* Adjust margin */
+    }
+  
+    .carousel-play-pause-button {
+      display: block !important; /* Show play/pause button on smaller devices */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .category-name {
+      font-size: 16px; /* Further reduce font size on very small screens */
+    }
+  
+    .you-may-also-like-text {
+      font-size: 20px; /* Smaller font size on mobile */
+      margin-left: 5px; /* Adjust margin further */
+    }
+  
+    .category-image,
+    .ink-lab-image {
+      height: 200px; /* Further reduce image height on small screens */
+    }
+  }
+  
