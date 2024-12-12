@@ -1,3 +1,4 @@
+
 .featured-card-figure{
     background-color: #f5f5f7;
 }
@@ -16,6 +17,7 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between; 
+    min-height: 45px;
 }
 
 .featured-card-title a{
@@ -52,6 +54,7 @@
     line-height: 1.2;
     padding: 15px 0;
     text-align: center;
+    min-height: 78px;
 }
 
 .discover-product-container {
@@ -63,13 +66,11 @@
     background-color: #e0e3e7;
     border: none;
     border-radius: 8px;
-    color: #fff;
     color: #1a1616;
     cursor: pointer;
     font-family: Poppins, Helvetica, Arial, sans-serif;
     font-size: 13px;
     font-weight: 500;
-    letter-spacing: 0;
     line-height: 1.2;
     min-width: 200px;
     padding: 15px 20px;
@@ -82,11 +83,117 @@
     color: black;
 }
 
-.discover-product-button:active {
-    background-color: #003f7f; /* Even darker shade on click */
-    transform: translateY(0); /* Reset lifting effect */
-}
-
 h3{
     margin: 0;
 }
+
+.color-swatches-container {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 8px;
+    border: 1px solid #ccc;
+    border-radius: 100px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.color-swatch:hover {
+    transform: translateY(-5px);
+    transition: all 0.2s ease-in-out;
+
+}
+
+@media (max-width: 768px) {
+    .featured-card-figure {
+      padding: 10px; /* Add padding to maintain spacing around content */
+    }
+  
+    .featured-card-text {
+      font-size: 12px; /* Reduce font size for better readability on smaller screens */
+      margin-bottom: 8px; /* Increase margin to separate text from other elements */
+    }
+  
+    .featured-product-name-price-container {
+      flex-direction: column; /* Stack the price and name vertically on smaller screens */
+      align-items: flex-start; /* Align to the left */
+      min-height: auto; /* Remove minimum height for more flexibility */
+    }
+  
+    .featured-card-title a {
+      font-size: 12px; /* Reduce font size */
+    }
+  
+    .featured-price {
+      font-size: 14px; /* Reduce price font size for mobile */
+    }
+  
+    .product-category {
+      font-size: 16px; /* Adjust font size */
+      padding: 10px 0; /* Adjust padding for better spacing */
+      min-height: auto; /* Remove min-height for mobile responsiveness */
+    }
+  
+    .discover-product-container {
+      margin-top: 15px; /* Reduce space above the button */
+    }
+  
+    .discover-product-button {
+      font-size: 12px; /* Reduce font size for smaller screens */
+      padding: 12px 16px; /* Adjust padding for a better fit */
+      min-width: unset; /* Remove minimum width */
+    }
+  
+    .color-swatches-container {
+      justify-content: center; /* Center the color swatches */
+      margin-bottom: 10px; /* Adjust margin for better spacing */
+    }
+  
+    .color-swatch {
+      width: 30px; /* Reduce width of color swatches */
+      height: 6px; /* Reduce height of color swatches */
+    }
+  
+    .color-swatch:hover {
+      transform: scale(1.1); /* Slightly enlarge swatches on hover for better interaction */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .featured-card-text {
+      font-size: 11px; /* Further reduce font size on very small screens */
+    }
+  
+    .featured-product-name-price-container {
+      flex-direction: column; /* Stack elements for compact view */
+      text-align: left; /* Align text to the left */
+    }
+  
+    .featured-price {
+      font-size: 13px; /* Further reduce price font size */
+    }
+  
+    .product-category {
+      font-size: 14px; /* Reduce font size for mobile screens */
+      padding: 5px 0; /* Reduce padding */
+    }
+  
+    .discover-product-button {
+      font-size: 11px; /* Reduce font size further */
+      padding: 10px 14px; /* Adjust padding for smaller button size */
+    }
+  
+    .color-swatch {
+      width: 25px; /* Make swatches even smaller for very small screens */
+      height: 5px; /* Adjust height */
+    }
+  
+    .color-swatch:hover {
+      transform: scale(1.2); /* Slightly enlarge on hover */
+    }
+  }
+  

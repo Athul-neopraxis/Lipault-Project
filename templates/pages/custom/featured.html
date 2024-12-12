@@ -89,8 +89,13 @@
 
         
     </figure>
-    <div class="card-body">
-
+    <div class="card-body" data-product-name="{{name}}">
+        <div class="color-variants-container">
+            <div class="color-swatches-container">
+                <!-- Swatches will be updated dynamically here -->
+                <span class="color-swatch" data-color-name="placeholder"></span>
+            </div>
+        </div>
         {{#and rating show_rating}}
             <p class="featured-card-text" data-test-info-type="productRating">
                 <span class="rating--small">
@@ -110,7 +115,6 @@
                     {{name}}
                 </a>
             </h3>
-    
             <div class="featured-price" data-test-info-type="featured-price">
                 {{#or customer (unless settings.hide_price_from_guests)}}
                     {{> components/products/price price=price}}
