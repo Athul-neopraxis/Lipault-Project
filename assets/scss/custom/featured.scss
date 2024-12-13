@@ -53,7 +53,7 @@
 .featured-card-container:hover .product-category {
     opacity: 1; /* Fade in */
     pointer-events: auto; /* Enable interaction when visible */
-    transform: translateX(-50%) translateY(65px); /* Move downwards while keeping it centered */
+    transform: translateX(-50%) translateY(45px); /* Move downwards while keeping it centered */
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
