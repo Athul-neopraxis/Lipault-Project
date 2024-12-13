@@ -2,12 +2,12 @@ body {
   overflow-x: hidden;
 }
 
-// .cm-bundle-builder-wrapper {
-//   width: 100vw;
-//   margin-left: calc(-51vw + 50%);
-//   padding: 20px;
-//   overflow-x: hidden;
-// }
+.cm-bundle-builder-wrapper {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  padding: 60px;
+  overflow-x: hidden;
+}
 
 .category-image,
 .ink-lab-image {
@@ -58,9 +58,9 @@ a:hover {
     }
   
     .cm-bundle-builder-wrapper {
-      width: 100%; /* Use full width */
-      margin-left: 0; /* Remove negative margin */
-      padding: 10px; /* Adjust padding */
+      width: 100%;
+        margin-left: -5px;
+        padding: 0px; 
     }
   
     .category-image,
