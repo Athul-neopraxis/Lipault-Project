@@ -31,7 +31,7 @@ blog:
     <div class="row you-may-also-like-section">
         {{#each categories}}
           {{#unless @first}} 
-            <div class="columns small-6 large-3">
+            <div class="columns small-6 medium-6 large-3">
               <div class="category-item">
                 <a href="{{url}}">
                   <img src="{{getImage image}}" alt="{{name}}" class="category-image">
@@ -43,7 +43,7 @@ blog:
       
           {{#each children}}
             {{#if id "28"}}
-              <div class="columns small-6 large-3">
+              <div class="columns small-6 medium-6 large-3">
                 <div class="category-item">
                     <a href="{{url}}">
                   <img src="{{getImage image}}" alt="{{name}}" class="category-image">
@@ -54,7 +54,7 @@ blog:
             {{/if}}
           {{/each}}
         {{/each}}
-        <div class="columns small-6 large-3">
+        <div class="columns small-6 medium-6 large-3">
             <div  class="ink-lab">
                 <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
                     <img src="\assets\img\Ink lab.jpg" alt="Ink lab" class="ink-lab-image">

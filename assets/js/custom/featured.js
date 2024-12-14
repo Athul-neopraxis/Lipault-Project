@@ -60,79 +60,97 @@ export default class ProductConfigurator extends PageManager {
             `,
       }),
     })
-      .then((response) => response.json())
-      .then((data) => {
-        const variants = data.data.site.featuredProducts.edges.map((edge) => ({
-          name: edge.node.name,
-          colors: edge.node.options.edges
-            .filter((optionEdge) => optionEdge.node.displayName === "Color")
-            .flatMap((optionEdge) =>
-              optionEdge.node.values.edges.map((valueEdge) => valueEdge.node.label)
-            ),
-          images: edge.node.variants.edges.map((variantEdge) => ({
-            color: variantEdge.node.defaultImage?.urlOriginal,
-          })),
-        }));
+    .then((response) => response.json())
+  .then((data) => {
+    const variants = data.data.site.featuredProducts.edges.map((edge) => ({
+      name: edge.node.name,
+      colors: edge.node.options.edges
+        .filter((optionEdge) => optionEdge.node.displayName === "Color")
+        .flatMap((optionEdge) =>
+          optionEdge.node.values.edges.map((valueEdge) => valueEdge.node.label)
+        ),
+      images: edge.node.variants.edges.map((variantEdge) => ({
+        color: variantEdge.node.defaultImage?.urlOriginal,
+      })),
+      
+    }));
 
-        console.log("Color Variants:", variants);
+    console.log("Color Variants:", variants);
 
-        variants.forEach((variant) => {
-          const cardBody = document.querySelector(
-            `.card-body[data-product-name="${variant.name}"]`
-          );
-          if (cardBody) {
-            const colorContainer = cardBody.querySelector('.color-swatches-container');
-            if (colorContainer) {
-              // Clear any placeholder swatches
-              colorContainer.innerHTML = '';
-              
-              // Add color swatches
-              variant.colors.forEach((color, index) => {
-                const swatch = document.createElement('span');
-                swatch.classList.add('color-swatch');
-                swatch.style.backgroundColor = color.toLowerCase();
-                swatch.title = color;
-                swatch.setAttribute('data-color-name', color);
-                swatch.setAttribute('data-index', index);  // Store index to map to images
-                colorContainer.appendChild(swatch);
-              });
-            }
+    variants.forEach((variant) => {
+      const cardBody = document.querySelector(
+        `.card-body[data-product-name="${variant.name}"]`
+      );
+      if (cardBody) {
+        const colorContainer = cardBody.querySelector('.color-swatches-container');
+        if (colorContainer) {
+          colorContainer.innerHTML = ''; // Clear placeholder swatches
 
-            // Add a default image (first variant image)
-            const imageContainer = cardBody.querySelector('.image-container');
-            if (imageContainer) {
-              const imageElement = document.createElement('img');
-              imageElement.src = variant.images[0]?.color; // Default to first variant image
-              imageElement.alt = `${variant.name} image`;
-              imageElement.classList.add('product-image');
-              imageContainer.appendChild(imageElement);
-            }
-          }
-        });
-
-        // Add event listener to color swatches to update image on click
-        const swatches = document.querySelectorAll('.color-swatch');
-        swatches.forEach((swatch) => {
-          swatch.addEventListener('click', function() {
-            const colorIndex = this.getAttribute('data-index');
-            const correspondingImage = variants[colorIndex]?.images[0]?.color;
-            console.log("Corresponding Image URL:", correspondingImage);
-            // Find the image container
-            const cardBody = this.closest('.card-body');
-            const imageContainer = cardBody.querySelector('.image-container');
-
-            if (imageContainer && correspondingImage) {
-              // Find the image element and update its src attribute
-              const imageElement = imageContainer.querySelector('img');
-              if (imageElement) {
-                imageElement.src = correspondingImage;
-              }
-            }
+          variant.colors.forEach((color, index) => {
+            const swatch = document.createElement('span');
+            swatch.classList.add('color-swatch');
+            swatch.style.backgroundColor = color.toLowerCase();
+            swatch.title = color;
+            swatch.setAttribute('data-color-name', color);
+            swatch.setAttribute('data-index', index); // Index for mapping images
+            colorContainer.appendChild(swatch);
           });
-        });
-      })
-      .catch((error) => {
-        console.error("Error fetching variants:", error);
-      });
+        }
+        console.log("variantImage>>>>", variant.images);
+        console.log("variantProductName>>>>", variant.name);
+        
+        
+        const featuredCardContainer = cardBody.closest('.featured-card-container');
+        const imageContainer = featuredCardContainer.querySelector('.image-container');
+        
+        if (imageContainer) {
+          let imageElement = imageContainer.querySelector('.product-image');
+          if (!imageElement) {
+      
+            // imageElement = document.createElement('img');
+            // imageElement.classList.add('product-image', 'featured-card-image');
+            // imageElement.src = variant.images[0]?.color; // Default image
+            // imageElement.alt = `${variant.name} image`;
+            // imageContainer.appendChild(imageElement);
+          }
+        }
+      }
+    });
+    const swatches = document.querySelectorAll('.color-swatch');
+swatches.forEach((swatch) => {
+  swatch.addEventListener('click', function () {
+    const productName = this.closest('.card-body').getAttribute('data-product-name');
+    const colorName = this.getAttribute('data-color-name');
+
+    // Find the correct product variant by product name
+    const variant = variants.find((v) => v.name === productName);
+
+    if (variant) {
+      // Find the correct image by color name
+      const correspondingImage = variant.images.find(
+        (image) => image.color === colorName.toLowerCase()
+      )?.color;
+
+      console.log("Corresponding Image URL:", correspondingImage);
+
+      const cardBody = this.closest('.card-body');
+      const featuredCardContainer = cardBody.closest('.featured-card-container');
+      const imageContainer = featuredCardContainer.querySelector('.image-container');
+
+      if (imageContainer && correspondingImage) {
+        const imageElement = imageContainer.querySelector('.card-img-container img');
+
+        if (imageElement) {
+          imageElement.src = correspondingImage;
+        }
+      }
+    }
+  });
+});
+
+  })
+  .catch((error) => {
+    console.error("Error fetching variants:", error);
+  });
   }
 }

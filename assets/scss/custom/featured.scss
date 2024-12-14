@@ -10,12 +10,15 @@
   overflow: visible;
 }
 
-.image-container .featured-card-image {
+.card-img-container::after{
+  padding-bottom: 0px !important;
+}
+.image-container .card-img-container {
   transform: translateY(0);
   transition: transform 0.8s ease;
 }
 
-.featured-card-container:hover .featured-card-image {
+.featured-card-container:hover .card-img-container {
   transform: translateY(-75px);
 }
 
@@ -89,8 +92,12 @@
   letter-spacing: 0;
   line-height: 1.2;
 }
+.card-img-container {
+  max-width: 500px;
+  height: 300px;
+}
 
-.featured-card-image {
+.card-img-container img {
   bottom: -200px;
   left: 0;
   margin: auto;
