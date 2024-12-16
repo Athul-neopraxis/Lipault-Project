@@ -62,18 +62,25 @@ export default class ProductConfigurator extends PageManager {
     })
     .then((response) => response.json())
   .then((data) => {
-    const variants = data.data.site.featuredProducts.edges.map((edge) => ({
-      name: edge.node.name,
-      colors: edge.node.options.edges
+    const variants = data.data.site.featuredProducts.edges.map((edge) => {
+      const colors = edge.node.options.edges
         .filter((optionEdge) => optionEdge.node.displayName === "Color")
         .flatMap((optionEdge) =>
           optionEdge.node.values.edges.map((valueEdge) => valueEdge.node.label)
-        ),
-      images: edge.node.variants.edges.map((variantEdge) => ({
-        color: variantEdge.node.defaultImage?.urlOriginal,
-      })),
-      
-    }));
+        );
+    
+      const images = edge.node.variants.edges.map((variantEdge, index) => ({
+        color: colors[index]?.toLowerCase(), // Match by index (check if order is guaranteed)
+        imageUrl: variantEdge.node.defaultImage?.urlOriginal,
+      }));
+    
+      return {
+        name: edge.node.name,
+        colors,
+        images,
+      };
+    });
+    
 
     console.log("Color Variants:", variants);
 
@@ -103,50 +110,43 @@ export default class ProductConfigurator extends PageManager {
         const featuredCardContainer = cardBody.closest('.featured-card-container');
         const imageContainer = featuredCardContainer.querySelector('.image-container');
         
-        if (imageContainer) {
-          let imageElement = imageContainer.querySelector('.product-image');
-          if (!imageElement) {
-      
-            // imageElement = document.createElement('img');
-            // imageElement.classList.add('product-image', 'featured-card-image');
-            // imageElement.src = variant.images[0]?.color; // Default image
-            // imageElement.alt = `${variant.name} image`;
-            // imageContainer.appendChild(imageElement);
-          }
-        }
       }
     });
     const swatches = document.querySelectorAll('.color-swatch');
-swatches.forEach((swatch) => {
-  swatch.addEventListener('click', function () {
-    const productName = this.closest('.card-body').getAttribute('data-product-name');
-    const colorName = this.getAttribute('data-color-name');
-
-    // Find the correct product variant by product name
-    const variant = variants.find((v) => v.name === productName);
-
-    if (variant) {
-      // Find the correct image by color name
-      const correspondingImage = variant.images.find(
-        (image) => image.color === colorName.toLowerCase()
-      )?.color;
-
-      console.log("Corresponding Image URL:", correspondingImage);
-
-      const cardBody = this.closest('.card-body');
-      const featuredCardContainer = cardBody.closest('.featured-card-container');
-      const imageContainer = featuredCardContainer.querySelector('.image-container');
-
-      if (imageContainer && correspondingImage) {
-        const imageElement = imageContainer.querySelector('.card-img-container img');
-
-        if (imageElement) {
-          imageElement.src = correspondingImage;
+    swatches.forEach((swatch) => {
+      swatch.addEventListener('click', function () {
+        const productName = this.closest('.card-body').getAttribute('data-product-name');
+        const colorName = this.getAttribute('data-color-name').toLowerCase();
+    
+        const variant = variants.find((v) => v.name === productName);
+    
+        if (variant) {
+          const correspondingImage = variant.images.find(
+            (image) => image.color === colorName
+          )?.imageUrl;
+    
+          console.log("Corresponding Image URL:", correspondingImage);
+    
+          const cardBody = this.closest('.card-body');
+          const featuredCardContainer = cardBody.closest('.featured-card-container');
+          const imageContainer = featuredCardContainer.querySelector('.image-container');
+    
+          if (imageContainer && correspondingImage) {
+            const imageElement = imageContainer.querySelector('.card-img-container img');
+    
+            if (imageElement) {
+              imageElement.src = correspondingImage;
+            } else {
+              const newImageElement = document.createElement('img');
+              newImageElement.src = correspondingImage;
+              newImageElement.alt = `${variant.name} - ${colorName}`;
+              imageContainer.appendChild(newImageElement);
+            }
+          }
         }
-      }
-    }
-  });
-});
+      });
+    });
+    
 
   })
   .catch((error) => {
