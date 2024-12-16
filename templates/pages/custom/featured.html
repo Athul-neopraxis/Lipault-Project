@@ -78,13 +78,7 @@
            data-event-type="product-click"
         >
             <div class="card-img-container">
-                {{> components/common/responsive-img
-                    image=image
-                    class="featured-card-image"
-                    fallback_size=theme_settings.productgallery_size
-                    lazyload=theme_settings.lazyload_mode
-                    default_image=theme_settings.default_image_product
-                }}
+               <img src="{{getImage image}}" alt="">
             </div>
         </a>
 
