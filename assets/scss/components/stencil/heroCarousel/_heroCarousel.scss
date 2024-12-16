@@ -32,7 +32,7 @@
             max-height: remCalc(600px);
         }
     }
-
+    
     // for IE
     @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
         opacity: 0;
@@ -54,7 +54,14 @@
     .slick-prev {
         margin: 0;
         top: 50%;
+        -webkit-transform: translateY(-50%);
         transform: translateY(-50%);
+        border-radius: 50px;
+        height: 30px;
+        width: 30px;
+        font-size: 5px !important;
+        background-color: black;
+        border: none !important;
     }
 
     .slick-next {
@@ -72,6 +79,19 @@
             left: 25px;
         }
     }
+
+    .slick-next::before, 
+    .slick-prev::before {
+        background-position: 50%; 
+        background-repeat: no-repeat;
+        background-size: 100%; 
+        display: block; 
+        height: 10px; 
+        width: 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
 
     .slick-dots {
         bottom: spacing("third");
@@ -233,4 +253,31 @@
 
 .heroCarousel-action {
     margin: spacing("single") 0 0;
+}
+
+.heroCarousel .slick-dots {
+    position: absolute;  /* Ensure it's positioned relative to the nearest positioned ancestor */
+    bottom: 7.5rem;
+    right: 100px;  /* Add a right margin to prevent it from going off-screen */
+    display: flex !important;
+    justify-content: flex-end;  /* Default positioning for larger screens */
+    gap: 10px;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {  /* Add media query for smaller screens */
+    .heroCarousel .slick-dots {
+        bottom: 6rem;  /* Adjust position for smaller screens */
+        right: 10px;   /* Reduce right margin for small screens */
+        gap: 8px;      /* Adjust gap between dots */
+        justify-content: center;  /* Center the dots on smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .heroCarousel .slick-dots {
+        bottom: 4.7rem;  /* Further adjustment for very small screens */
+        right: 5px;      /* Even smaller right margin */
+        justify-content: center;  /* Center the dots on very small screens */
+    }
 }

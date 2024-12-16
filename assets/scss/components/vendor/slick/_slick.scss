@@ -293,3 +293,44 @@ div.slick-slider {
         min-width: 80px;
     }
 }
+
+.slick-dots li {
+    width: 37px;
+    height: 32px;
+    margin: 0;
+    padding: 5px;
+
+    button,
+    button::before {
+        border-radius: 5px; 
+        width: 40px; 
+        height: 6px; 
+    }
+
+    button {
+        border: none;
+        display: inline-block;
+        margin: 0 15px;
+        padding: 0;
+        position: relative;
+        text-align: center;
+        vertical-align: middle;
+        background: none;
+    }
+
+    button::before {
+        content: ''; 
+        display: block;
+        background: white !important; 
+        opacity: 0.5;
+        transition: background 100ms ease-out;
+    }
+
+    &.slick-active button::before {
+        background: white !important;
+    }
+}
+
+.heroCarousel .slick-dots li {
+    background-color: transparent !important;
+}
