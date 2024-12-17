@@ -47,7 +47,7 @@ blog:
               "centerMode": false,
               "centerPadding": "20%",
               "slidesToScroll": 3,
-              "slidesToShow": 2
+              "slidesToShow": 1.7
             }
           },
           {
@@ -58,18 +58,21 @@ blog:
               "centerMode": false,
               "centerPadding": "10%",
               "slidesToScroll": 1,
-              "slidesToShow": 2
+              "slidesToShow": 1.8
             }
           }
         ]
     }'>
         {{#each categories}}
           {{#unless @first}} 
-            <div class="columns small-6 medium-6 large-3">
+            <div class="columns small-6 medium-6 large-3 category-container">
               <div class="category-item">
                 <a href="{{url}}">
                   <img src="{{getImage image}}" alt="{{name}}" class="category-image">
-                  <h2 class="category-name">{{name}}  &gt;</h2>
+                  <div class="category-name-img-div">
+                    <h2 class="category-name">{{name}}</h2>
+                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                  </div>                  
                 </a>
               </div>
             </div>
@@ -77,22 +80,28 @@ blog:
       
           {{#each children}}
             {{#if id "28"}}
-              <div class="columns small-6 medium-6 large-3">
+              <div class="columns small-6 medium-6 large-3 category-container">
                 <div class="category-item">
                     <a href="{{url}}">
                   <img src="{{getImage image}}" alt="{{name}}" class="category-image">
-                  <h2 class="category-name">{{name}}  &gt;</h2>
+                  <div class="category-name-img-div">
+                    <h2 class="category-name">{{name}}</h2>
+                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                  </div> 
                 </a>
                 </div>
               </div>
             {{/if}}
           {{/each}}
         {{/each}}
-        <div class="columns small-6 medium-6 large-3">
+        <div class="columns small-6 medium-6 large-3 category-container">
             <div  class="ink-lab">
                 <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
                     <img src="\assets\img\Ink lab.jpg" alt="Ink lab" class="ink-lab-image">
-                    <h2 class="category-name">in-store event  &gt;</h2>
+                  <div class="category-name-img-div">
+                    <h2 class="category-name">in-store event</h2>
+                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                  </div>
                 </a>
             </div>
         </div>
@@ -108,7 +117,7 @@ blog:
     {{/if}}
     {{{region name="home_below_featured_products"}}}
 
-    {{#if products.top_sellers}}
+    <!-- {{#if products.top_sellers}}
         {{> components/products/top products=products.top_sellers columns=theme_settings.homepage_top_products_column_count}}
     {{/if}}
     {{{region name="home_below_top_products"}}}
@@ -116,7 +125,7 @@ blog:
     {{#if products.new}}
         {{> components/products/new products=products.new columns=theme_settings.homepage_new_products_column_count}}
     {{/if}}
-    {{{region name="home_below_new_products"}}}
+    {{{region name="home_below_new_products"}}} -->
 </div>
 
 {{/partial}}
