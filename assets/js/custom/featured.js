@@ -72,7 +72,7 @@ export default class ProductConfigurator extends PageManager {
             );
 
           const images = edge.node.variants.edges.map((variantEdge, index) => ({
-            color: colors[index]?.toLowerCase(), // Match by index (check if order is guaranteed)
+            color: colors[index]?.toLowerCase(), 
             imageUrl: variantEdge.node.defaultImage?.urlOriginal,
           }));
 
@@ -102,7 +102,7 @@ export default class ProductConfigurator extends PageManager {
                 swatch.style.backgroundColor = color.toLowerCase();
                 swatch.title = color;
                 swatch.setAttribute("data-color-name", color);
-                swatch.setAttribute("data-index", index); // Index for mapping images
+                swatch.setAttribute("data-index", index); 
                 colorContainer.appendChild(swatch);
               });
             }
@@ -110,14 +110,11 @@ export default class ProductConfigurator extends PageManager {
             console.log("variantProductName>>>>", variant.name);
           }
         });
-        // Event listener for color swatches
         const swatches = document.querySelectorAll(".color-swatch");
         swatches.forEach((swatch) => {
           swatch.addEventListener("click", function () {
-            // Remove active class from all swatches
             swatches.forEach((s) => s.classList.remove("active"));
 
-            // Add active class to the clicked swatch
             this.classList.add("active");
 
             const productName =

@@ -179,7 +179,6 @@
     .heroCarousel-image-wrapper {
         align-items: flex-start;
         display: flex;
-        height: 56.25vw;
         justify-content: center;
         max-height: 100vh;
         transition: height 0.3s ease;
@@ -257,7 +256,7 @@
 
 .heroCarousel .slick-dots {
     position: absolute;  /* Ensure it's positioned relative to the nearest positioned ancestor */
-    bottom: 7.5rem;
+    bottom: 1.5rem;
     right: 100px;  /* Add a right margin to prevent it from going off-screen */
     display: flex !important;
     justify-content: flex-end;  /* Default positioning for larger screens */
@@ -267,7 +266,7 @@
 
 @media (max-width: 768px) {  /* Add media query for smaller screens */
     .heroCarousel .slick-dots {
-        bottom: 6rem;  /* Adjust position for smaller screens */
+        bottom: 0rem;  /* Adjust position for smaller screens */
         right: 10px;   /* Reduce right margin for small screens */
         gap: 8px;      /* Adjust gap between dots */
         justify-content: center;  /* Center the dots on smaller screens */
@@ -276,7 +275,7 @@
 
 @media (max-width: 480px) {
     .heroCarousel .slick-dots {
-        bottom: 4.7rem;  /* Further adjustment for very small screens */
+        bottom: -0.3rem;  /* Further adjustment for very small screens */
         right: 5px;      /* Even smaller right margin */
         justify-content: center;  /* Center the dots on very small screens */
     }
