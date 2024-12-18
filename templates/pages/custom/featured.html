@@ -32,7 +32,7 @@
             {{#each category}}
                 {{#if @last}}
                     {{#with (split this "/")}}
-                        {{lookup this 1}} <!-- Get the second part of the split string -->
+                        {{lookup this 1}} 
                     {{/with}}
                 {{/if}}
             {{/each}}
