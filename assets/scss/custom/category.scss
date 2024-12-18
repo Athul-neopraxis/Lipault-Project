@@ -2,12 +2,30 @@ body {
   overflow-x: hidden;
 }
 
-.cm-bundle-builder-wrapper {
-  // width: 100vw;
-  // margin-left: calc(-50vw + 50%);
-  padding: 5px;
-  overflow-x: hidden;
+::-webkit-scrollbar {
+  display: none;
 }
+
+.cm-bundle-builder-wrapper {
+  padding-right: 20px;
+  overflow: visible;
+}
+
+
+@media (max-width: 768px) {
+  .cm-bundle-builder-wrapper {
+  overflow: visible;
+  padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cm-bundle-builder-wrapper {
+  overflow: visible;
+  padding: 10px;
+  }
+}
+
 
 .category-image,
 .ink-lab-image {
@@ -45,7 +63,7 @@ a:hover {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.2;
-  margin-left: 25px;
+  margin-left: 64px;
 }
 
 .category-name-img-div{
@@ -71,7 +89,7 @@ a:hover {
   padding: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   body {
     overflow-x: auto; 
     width: 100vw;
@@ -141,7 +159,7 @@ a:hover {
 
   .category-image,
   .ink-lab-image {
-    height: 234px; /* Further reduce image height on small screens */
+    height: 270px; /* Further reduce image height on small screens */
   }
 
   .slick-carousel {
