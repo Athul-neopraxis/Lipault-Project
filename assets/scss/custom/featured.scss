@@ -23,11 +23,11 @@
 }
 .image-container .card-img-container {
   transform: translateY(0);
-  transition: transform 0.8s ease;
+  transition: transform 0.6s ease;
 }
 
 .featured-card-container:hover .card-img-container {
-  transform: translateY(-75px);
+  transform: translateY(-80px);
 }
 
 .featured-card-container .card-body {
@@ -59,7 +59,7 @@
 .featured-card-container:hover .product-category {
   opacity: 1;
   pointer-events: auto;
-  transform: translateX(-50%) translateY(45px);
+  transform: translateX(-50%) translateY(75px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
@@ -108,7 +108,7 @@
 }
 
 .card-img-container img {
-  bottom: -200px;
+  bottom: -260px;
   left: 0;
   margin: auto;
   position: absolute;
@@ -116,7 +116,7 @@
   top: 0;
   border: 0;
   font-family: "object-fit: contain;";
-  max-height: 100%;
+  max-height: 95%;
   -o-object-fit: contain;
   object-fit: contain;
   width: 100%;
@@ -181,7 +181,7 @@ h3 {
   display: inline-block;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  position: relative; /* Necessary for absolute positioning of the underline */
+  position: relative; 
 }
 
 .color-swatch:hover {
@@ -219,6 +219,7 @@ h3 {
 
   .card-img-container img{
     bottom: -55px;
+    max-height: 90%;
   }
 
   .featured-card-container {
@@ -257,11 +258,9 @@ h3 {
 
   .product-category {
     font-size: 18px;
-    text-align: center; /* Ensure text is centered horizontally */
     position: absolute;
     top: 50%; /* Center vertically */
     left: 50%; /* Center horizontally */
-    transform: translate(-50%, -50%); /* Offset to exact center */
   }
 
   .featured-card-text {
@@ -283,15 +282,14 @@ h3 {
   .featured-card-container .product-category {
     opacity: 1;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(45px);
+    transform: translateX(-45%) translateY(67px);
   }
 }
 
-/* Mobile View */
 @media (max-width: 480px) {
   .productGrid {
   overflow-x: visible;
-  margin: 10px;
+  margin: 25px 10px 10px 10px;
   }
 
   .image-container {
@@ -304,7 +302,7 @@ h3 {
     height: 250px;
   }
   .card-img-container img{
-    bottom: -27px;
+    bottom: -45px;
   }
 
   .featured-card-container {
@@ -357,10 +355,6 @@ h3 {
     transform: translateY(0); /* Reset transform */
   }
 
-  .featured-card-container:hover .product-category {
-    opacity: 1; /* Reset opacity */
-    transform: translateX(-50%) translateY(45px); /* Reset transform */
-  }
 
   .featured-card-container .card-body {
     opacity: 1;
@@ -371,7 +365,7 @@ h3 {
   .featured-card-container .product-category {
     opacity: 1;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(45px);
+    transform: translateX(-60%) translateY(67px);
   }
 }
 

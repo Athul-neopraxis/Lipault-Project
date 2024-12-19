@@ -96,8 +96,8 @@ a:hover {
   }
 
   .cm-bundle-builder-wrapper {
-    width: 100%;
-    margin-left: -5px;
+    width: 105%;
+    margin-left: -20px;
   }
 
   .category-image,
@@ -118,8 +118,8 @@ a:hover {
   }
 
   .you-may-also-like-text {
-    font-size: 24px; /* Adjust text size for readability */
-    margin-left: 20px; /* Adjust margin */
+    font-size: 35px; /* Adjust text size for readability */
+    margin-left: 50px; /* Adjust margin */
   }
 
   /* Increase carousel width and improve column layout */
@@ -134,9 +134,8 @@ a:hover {
     width: calc(100% - 4%); /* Ensure columns take more width */
   }
 
-  /* Adjust the number of visible slides */
   .category-container {
-    padding-left: 10px; /* Add small space between slides */
+    padding-left: 10px; 
     padding-right: 10px;
   }
 }
@@ -144,37 +143,37 @@ a:hover {
 @media (max-width: 480px) {
 
   .cm-bundle-builder-wrapper {
-    width: 100%;
-    margin-left: -5px;
+    width: 104%;
+    margin-left: -19px;
   }
 
   .category-name {
-    font-size: 16px; /* Further reduce font size on very small screens */
+    font-size: 16px; 
   }
 
   .you-may-also-like-text {
-    font-size: 20px; /* Smaller font size on mobile */
-    margin-left: 20px; /* Adjust margin further */
+    font-size: 20px; 
+    margin-left: 20px; 
   }
 
   .category-image,
   .ink-lab-image {
-    height: 270px; /* Further reduce image height on small screens */
+    height: 270px; 
   }
 
   .slick-carousel {
-    width: 100%; /* Full width for carousel on mobile */
-    margin: 0 auto; /* Center the carousel */
+    width: 100%; 
+    margin: 0 auto; 
   }
 
   .columns {
-    padding-left: 0; /* Remove padding to maximize width */
+    padding-left: 0; 
     padding-right: 0;
-    width: 100%; /* Make columns take full width */
+    width: 100%; 
   }
 
   .category-container {
-    padding-left: 8px; /* Add small space between slides */
+    padding-left: 8px; 
     padding-right: 8px;
   }
 }
