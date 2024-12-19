@@ -47,6 +47,18 @@ cite {
     margin-bottom: -34px !important;
 }
 
+@media (max-width: 768px) {
+.page-heading{
+    color: #1a1616;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    text-align: start;
+    margin: 0 0 0 30px;
+}
+}
+
 h1 {
     font-size: $h1-font-size;
 }
