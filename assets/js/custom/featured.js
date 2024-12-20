@@ -72,7 +72,7 @@ export default class ProductConfigurator extends PageManager {
             );
 
           const images = edge.node.variants.edges.map((variantEdge, index) => ({
-            color: colors[index]?.toLowerCase(), 
+            color: colors[index]?.toLowerCase(),
             imageUrl: variantEdge.node.defaultImage?.urlOriginal,
           }));
 
@@ -102,7 +102,7 @@ export default class ProductConfigurator extends PageManager {
                 swatch.style.backgroundColor = color.toLowerCase();
                 swatch.title = color;
                 swatch.setAttribute("data-color-name", color);
-                swatch.setAttribute("data-index", index); 
+                swatch.setAttribute("data-index", index);
                 colorContainer.appendChild(swatch);
               });
             }

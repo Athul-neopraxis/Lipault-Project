@@ -11,21 +11,19 @@ body {
   overflow: visible;
 }
 
-
 @media (max-width: 768px) {
   .cm-bundle-builder-wrapper {
-  overflow: visible;
-  padding: 15px;
+    overflow: visible;
+    padding: 15px;
   }
 }
 
 @media (max-width: 480px) {
   .cm-bundle-builder-wrapper {
-  overflow: visible;
-  padding: 10px;
+    overflow: visible;
+    padding: 10px;
   }
 }
-
 
 .category-image,
 .ink-lab-image {
@@ -66,7 +64,7 @@ a:hover {
   margin-left: 64px;
 }
 
-.category-name-img-div{
+.category-name-img-div {
   display: flex;
   align-items: center;
 }
@@ -75,7 +73,6 @@ a:hover {
   width: 10px;
   margin-left: 5px;
 }
-
 
 .carousel-play-pause-button {
   display: none !important;
@@ -91,7 +88,7 @@ a:hover {
 
 @media (max-width: 1100px) {
   body {
-    overflow-x: auto; 
+    overflow-x: auto;
     width: 100vw;
   }
 
@@ -135,45 +132,44 @@ a:hover {
   }
 
   .category-container {
-    padding-left: 10px; 
+    padding-left: 10px;
     padding-right: 10px;
   }
 }
 
 @media (max-width: 480px) {
-
   .cm-bundle-builder-wrapper {
     width: 104%;
     margin-left: -19px;
   }
 
   .category-name {
-    font-size: 16px; 
+    font-size: 16px;
   }
 
   .you-may-also-like-text {
-    font-size: 20px; 
-    margin-left: 20px; 
+    font-size: 20px;
+    margin-left: 20px;
   }
 
   .category-image,
   .ink-lab-image {
-    height: 270px; 
+    height: 270px;
   }
 
   .slick-carousel {
-    width: 100%; 
-    margin: 0 auto; 
+    width: 100%;
+    margin: 0 auto;
   }
 
   .columns {
-    padding-left: 0; 
+    padding-left: 0;
     padding-right: 0;
-    width: 100%; 
+    width: 100%;
   }
 
   .category-container {
-    padding-left: 8px; 
+    padding-left: 8px;
     padding-right: 8px;
   }
 }
