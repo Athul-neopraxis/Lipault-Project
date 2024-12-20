@@ -1,4 +1,4 @@
-.productGrid{
+.productGrid {
   margin: 40px;
   overflow-x: visible;
 }
@@ -18,7 +18,7 @@
   overflow: visible;
 }
 
-.card-img-container::after{
+.card-img-container::after {
   padding-bottom: 0px !important;
 }
 .image-container .card-img-container {
@@ -44,7 +44,7 @@
   pointer-events: none;
   position: absolute;
   top: -40px;
-  left: 48%;
+  left: 50%;
   z-index: 1000;
   white-space: nowrap;
   width: auto;
@@ -181,7 +181,7 @@ h3 {
   display: inline-block;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  position: relative; 
+  position: relative;
 }
 
 .color-swatch:hover {
@@ -204,8 +204,8 @@ h3 {
 
 @media (max-width: 1100px) {
   .productGrid {
-  overflow-x: visible;
-  margin: 20px;
+    overflow-x: visible;
+    margin: 20px;
   }
 
   .image-container {
@@ -217,7 +217,7 @@ h3 {
     height: 250px;
   }
 
-  .card-img-container img{
+  .card-img-container img {
     bottom: -55px;
     max-height: 90%;
   }
@@ -272,7 +272,6 @@ h3 {
     transform: none;
   }
 
-
   .featured-card-container .card-body {
     opacity: 1;
     transform: translateY(0);
@@ -280,16 +279,20 @@ h3 {
   }
 
   .featured-card-container .product-category {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(-45%) translateY(67px);
+    opacity: unset !important;
+    pointer-events: unset !important;
+    transform: unset !important;
+    transition: unset !important;
+    top: 26px !important;
+    left: -14px !important;
+    right: 0 !important;
   }
 }
 
 @media (max-width: 480px) {
   .productGrid {
-  overflow-x: visible;
-  margin: 25px 10px 10px 10px;
+    overflow-x: visible;
+    margin: 25px 10px 10px 10px;
   }
 
   .image-container {
@@ -301,7 +304,8 @@ h3 {
   .card-img-container {
     height: 250px;
   }
-  .card-img-container img{
+
+  .card-img-container img {
     bottom: -45px;
   }
 
@@ -355,7 +359,6 @@ h3 {
     transform: translateY(0); /* Reset transform */
   }
 
-
   .featured-card-container .card-body {
     opacity: 1;
     transform: translateY(0);
@@ -363,9 +366,16 @@ h3 {
   }
 
   .featured-card-container .product-category {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(-60%) translateY(67px);
+    // opacity: 1;
+    // pointer-events: auto;
+    // transform: translateX(-60%) translateY(67px);
+
+    opacity: unset !important;
+    pointer-events: unset !important;
+    transform: unset !important;
+    transition: unset !important;
+    top: 24px !important;
+    left: 0 !important;
+    right: 0 !important;
   }
 }
-
