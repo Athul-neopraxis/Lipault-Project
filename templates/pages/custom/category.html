@@ -1,0 +1,84 @@
+<div class="cm-bundle-builder-wrapper">
+    <p class="you-may-also-like-text">You may also like</p>
+    <div class="row you-may-also-like-section">
+    <section class="slick-featured">
+      <div class="slick-carousel" data-slick='{
+        "centerMode": false,
+        "pauseOnHover": false,
+        "pauseOnFocus": false,
+        "dots": false,
+        "arrows": false,
+        "slidesToScroll": 1,
+        "slidesToShow": 4.3,
+        "infinite": false,
+        "responsive": [
+          {
+            "breakpoint": 768,
+            "settings": {
+              "arrows": false,
+              "dots": false,
+              "centerMode": false,
+              "centerPadding": "20%",
+              "slidesToScroll": 3,
+              "slidesToShow": 1.7
+            }
+          },
+          {
+            "breakpoint": 480,
+            "settings": {
+              "arrows": false,
+              "dots": false,
+              "centerMode": false,
+              "centerPadding": "10%",
+              "slidesToScroll": 1,
+              "slidesToShow": 1.8
+            }
+          }
+        ]
+    }'>
+        {{#each categories}}
+          {{#unless @first}} 
+            <div class="columns small-6 medium-6 large-3 category-container">
+              <div class="category-item">
+                <a href="{{url}}">
+                  <img src="{{getImage image}}" alt="{{name}}" class="category-image">
+                  <div class="category-name-img-div">
+                    <h2 class="category-name">{{name}}</h2>
+                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                  </div>                  
+                </a>
+              </div>
+            </div>
+          {{/unless}}
+      
+          {{#each children}}
+            {{#if id "28"}}
+              <div class="columns small-6 medium-6 large-3 category-container">
+                <div class="category-item">
+                    <a href="{{url}}">
+                  <img src="{{getImage image}}" alt="{{name}}" class="category-image">
+                  <div class="category-name-img-div">
+                    <h2 class="category-name">{{name}}</h2>
+                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                  </div> 
+                </a>
+                </div>
+              </div>
+            {{/if}}
+          {{/each}}
+        {{/each}}
+        <div class="columns small-6 medium-6 large-3 category-container">
+            <div  class="ink-lab">
+                <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
+                    <img src="\assets\img\Ink lab.jpg" alt="Ink lab" class="ink-lab-image">
+                  <div class="category-name-img-div">
+                    <h2 class="category-name">in-store event</h2>
+                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                  </div>
+                </a>
+            </div>
+        </div>
+      </div>
+    </div>
+    </section>
+  </div>
