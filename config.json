@@ -436,7 +436,9 @@
         ]
       },
       "images": {},
-      "settings": {}
+      "settings": {
+        "carousel-play-pause-button-textColor": "8f8f8f"
+      }
     },
     {
       "name": "Bold",
