@@ -35,16 +35,16 @@ blog:
     {{/if}}
     {{{region name="home_below_featured_products"}}}
 
-    {{> "pages/custom/liked"}}
-    <!-- {{#if products.top_sellers}}
+    {{#if products.top_sellers}}
         {{> components/products/top products=products.top_sellers columns=theme_settings.homepage_top_products_column_count}}
     {{/if}}
     {{{region name="home_below_top_products"}}}
-
+    {{> "pages/custom/liked"}}
+   
     {{#if products.new}}
         {{> components/products/new products=products.new columns=theme_settings.homepage_new_products_column_count}}
     {{/if}}
-    {{{region name="home_below_new_products"}}} -->
+    {{{region name="home_below_new_products"}}}
 </div>
 
 {{/partial}}
