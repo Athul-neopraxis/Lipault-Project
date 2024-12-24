@@ -1,6 +1,6 @@
 .footer-info-col-newsletter{
     padding: 56px 0 56px 75px;
-    margin: 50px;
+    margin: 60px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -99,3 +99,113 @@
     text-align: center;
     margin-top: 3px;
 }
+@media (max-width: 1024px) {
+
+    .footer-info-col-newsletter {
+        height: 335px;
+    }
+
+    .newsletter-image img {
+        display: none !important;
+    }
+}
+@media (max-width: 768px) {
+    .footer-info-col-newsletter {
+        padding: 40px 20px;
+        margin: 20px;
+        height: 670px;
+        flex-direction: column;
+        background: linear-gradient(290deg, rgba(134,95,76,1) 0%, rgba(172,129,97,1) 51%, rgba(190,158,122,1) 100%);
+    }
+
+    .form-prefixPostfix {
+        flex-direction: row;
+        width: auto;
+        gap: 15px;
+    }
+
+    .form-input {
+        width: auto !important;
+    }
+
+    .form-prefixPostfix-button--postfix {
+        width: 100%;
+        min-width: auto;
+        margin-top: 15px; 
+    }
+
+    .newsletter-image img {
+        top: auto;
+        bottom: 0;
+        display: block !important;
+        height: auto;
+        max-height: 900px;
+        max-width: 700px;
+        object-fit: fill;
+        position: absolute;
+        right: 50%;
+        transform: translateX(50%);
+        width: auto;
+    }
+
+    .footer-info-heading-newsletter {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .footer-info-paragraph-newsletter {
+        font-size: 14px;
+        margin-bottom: 4rem;
+    }
+
+    .footer-info-newsletter {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-info-col-newsletter {
+        padding: 30px 28px;
+        margin: 32px;
+        height: 750px; 
+    }
+
+    .form-input {
+        font-size: 12px !important;
+        padding: 10px 0 !important;
+    }
+
+    .form-prefixPostfix-button--postfix {
+        font-size: 12px;
+        padding: 12px 15px;
+    }
+
+    .footer-info-heading-newsletter {
+        font-size: 22px;
+        max-width: 260px;
+        text-align: start;
+    }
+
+    .footer-info-paragraph-newsletter,
+    .footer-info-newsletter {
+        font-size: 13px;
+        text-align: start;
+    }
+
+    .newsletter-image img {
+        display: block !important;
+        top: auto;
+        bottom: 0;
+        display: block;
+        height: auto;
+        max-height: 900px;
+        max-width: 700px;
+        object-fit: fill;
+        position: absolute;
+        right: 50%;
+        transform: translateX(50%);
+        width: auto;
+    }
+    }
+
