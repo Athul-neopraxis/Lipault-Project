@@ -103,6 +103,15 @@
 
     .footer-info-col-newsletter {
         height: 335px;
+        margin: 30px;
+    }
+    .footer-info-heading-newsletter{
+        max-width: 400px;
+    }
+
+
+    .footer-info-paragraph-newsletter{
+        max-width: 350px;
     }
 
     .newsletter-image img {
@@ -149,13 +158,14 @@
     }
 
     .footer-info-heading-newsletter {
-        font-size: 24px;
+        font-size: 22px;
         margin-bottom: 20px;
     }
 
     .footer-info-paragraph-newsletter {
         font-size: 14px;
         margin-bottom: 4rem;
+        max-width: unset;
     }
 
     .footer-info-newsletter {
