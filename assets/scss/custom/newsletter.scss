@@ -1,0 +1,101 @@
+.footer-info-col-newsletter{
+    padding: 56px 0 56px 75px;
+    margin: 50px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 270px;
+    background: linear-gradient(90deg, rgba(190,158,122,1) 0%, rgba(172,129,97,1) 48%, rgba(134,95,76,1) 100%);
+}
+
+.button--primary {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+    color: black !important;
+}
+
+.form-input{
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #1a1616 !important;
+    border-radius: 0 !important;
+    font-size: 14px !important;
+    padding: 10px 0 !important;
+    width: 42% !important;
+}
+
+.form-input::placeholder {
+    color: #000000 !important;
+    font-weight: 500; 
+    font-size: 14px; 
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+}
+
+.form-prefixPostfix{
+    display: flex !important;
+    align-content: flex-start !important;
+    width: 60%;
+    gap: 3%;
+}
+
+.newsletter-image img{
+    position: absolute;
+    right: -125px;
+    top: 7px;
+    bottom: 0px;
+    width: 62%;
+    background-size: cover;
+    z-index: 100;
+}
+
+.footer-info-newsletter{
+    color: #1a1616;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.footer-info-heading-newsletter{
+    color: #1a1616;
+        font-family: Poppins, Helvetica, Arial, sans-serif;
+        font-size: 33px;
+        font-style: normal;
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1.2;
+        margin-bottom: 15px;
+}
+
+.footer-info-paragraph-newsletter{
+    color: #1a1616;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.form-prefixPostfix-button--postfix{
+    background-color: #fff;
+    border: none;
+    border-radius: 8px !important;
+    color: #1a1616;
+    cursor: pointer;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+    min-width: 180px;
+    padding: 15px 20px;
+    text-align: center;
+    margin-top: 3px;
+}
