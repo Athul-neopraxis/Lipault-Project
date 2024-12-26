@@ -1,40 +1,5 @@
 <section class="slick-featured">
-  <div
-    class="categoryprslider vdo-slider pigo-review-slider"
-    data-slick='{
-                "centerMode": false,
-                "pauseOnHover": false,
-                "pauseOnFocus": false,
-                "dots": false,
-                "arrows": false,
-                "slidesToScroll": 1,
-                "slidesToShow": 5,
-                "infinite": false, 
-                "responsive": [
-                  {
-                    "breakpoint": 768,
-                    "settings": {
-                      "arrows": false,
-                      "centerMode": true,
-                      "centerPadding": "7%",
-                      "slidesToScroll": 2,
-                      "slidesToShow": 3
-                    }
-                  },
-                  {
-                    "breakpoint": 480,
-                    "settings": {
-                      "arrows": false,
-                      "centerMode": true,
-                      "centerPadding": "7%",
-                      "slidesToScroll": 2,
-                      "slidesToShow": 3
-                    }
-                  }
-                ]
-    }'
-  >
-   
+  <div class="categoryprslider">
       <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l1.jpg?t=1734678476" alt="1">
       <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l2.jpg?t=1734678478" alt="2">
       <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l3.jpg?t=1734678481" alt="3">
@@ -50,3 +15,72 @@
 
   </div>
 </section>
+<script>
+  
+  document.addEventListener('DOMContentLoaded', function () {
+  const slider = document.querySelector('.categoryprslider');
+
+  // Initialize Slick slider
+  $(slider).slick({
+    centerMode: false,
+    pauseOnHover: false,
+    pauseOnFocus: false,
+    dots: false,
+    arrows: false,
+    slidesToScroll: 1,
+    slidesToShow: 4,
+    infinite: false,
+    swipeToSlide: true,
+    draggable: true,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          arrows: false,
+          centerMode: true,
+          centerPadding: "7%",
+          slidesToScroll: 1,
+          slidesToShow: 3
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          arrows: false,
+          centerMode: true,
+          centerPadding: "7%",
+          slidesToScroll: 1,
+          slidesToShow: 3
+        }
+      }
+    ]
+  });
+
+  // Function to update styles dynamically
+  function updateSlideStyles(currentSlide) {
+    const allSlides = slider.querySelectorAll('.slick-slide');
+    
+    allSlides.forEach((slide, index) => {
+      const position = index - currentSlide; // Calculate relative position
+      let rotation = 0;
+
+      // Assign rotation based on position
+      if (position === 2) rotation = 5; // 3rd visible slide
+      else if (position === 3) rotation = 10; // 4th visible slide
+      else if (position === 4) rotation = 15; // 5th visible slide
+
+      slide.style.transform = `rotate(${rotation}deg)`;
+    });
+  }
+
+  // Add an event listener for when the slider begins changing
+  $(slider).on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+    updateSlideStyles(nextSlide); // Use the upcoming slide index
+  });
+
+  // Initial styles setup
+  updateSlideStyles(0);
+});
+
+
+</script>

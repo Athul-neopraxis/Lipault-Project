@@ -1,0 +1,33 @@
+.footer {
+    background-color: white !important;
+    border-top: unset !important;
+    padding: 0 4rem !important;
+    position: relative;
+    transform: translateZ(0);
+}
+
+.footer-info-heading{
+    color: #1a1616;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.2;
+    padding: 20px 0;
+    position: relative;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.footer-info-list a{
+    color: #1a1616;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+    opacity: .5;
+    text-align: left;
+}
