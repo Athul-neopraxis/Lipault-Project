@@ -203,12 +203,12 @@
   </div>
 </div>
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
+ document.addEventListener("DOMContentLoaded", function () {
   const slider = document.querySelector(".categoryprslider");
 
   // Initialize Slick slider
   $(slider).slick({
-    centerMode: false,
+    // centerMode: false,
     pauseOnHover: false,
     pauseOnFocus: false,
     dots: false,
@@ -223,20 +223,20 @@
         breakpoint: 768,
         settings: {
           arrows: false,
-          centerMode: true,
+          centerMode: false,
           centerPadding: "7%",
           slidesToScroll: 1,
-          slidesToShow: 3,
+          slidesToShow: 3.1,
         },
       },
       {
         breakpoint: 480,
         settings: {
           arrows: false,
-          centerMode: true,
+          centerMode: false,
           centerPadding: "7%",
           slidesToScroll: 1,
-          slidesToShow: 3,
+          slidesToShow: 1.6,
         },
       },
     ],
@@ -254,18 +254,26 @@
     $(slider).slick('slickNext');
   });
 
-  // Function to update styles dynamically
+  // Function to update styles dynamically based on the scroll and visibility of images
   function updateSlideStyles(currentSlide) {
     const allSlides = slider.querySelectorAll(".slick-slide");
+    const screenWidth = window.innerWidth; // Get the screen width
 
     allSlides.forEach((slide, index) => {
       const position = index - currentSlide; // Calculate relative position
       let rotation = 0;
 
-      // Assign rotation based on position
-      if (position === 2) rotation = 5; // 3rd visible slide
-      else if (position === 3) rotation = 10; // 4th visible slide
-      else if (position === 4) rotation = 15; // 5th visible slide
+      // Apply rotation progressively based on screen size
+      if (screenWidth < 480) {
+        // Mobile: Start rotation from the second image and apply progressively
+        if (position === 1) rotation = 10; // 2nd visible image (rotate 20 degrees)
+        else if (position === 2) rotation = 20; // 3rd visible image (rotate 30 degrees)
+      } else {
+        // Desktop/tablet: Start rotation from the 3rd image
+        if (position === 2) rotation = 5; // 3rd visible image
+        else if (position === 3) rotation = 10; // 4th visible image
+        else if (position === 4) rotation = 15; // 5th visible image
+      }
 
       console.log(
         `Slide ${index} position: ${position}, rotation: ${rotation}`
