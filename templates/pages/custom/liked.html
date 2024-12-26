@@ -1,86 +1,153 @@
-<section class="slick-featured">
+<section class="slick-featured liked-slick-featured">
   <div class="categoryprslider">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l1.jpg?t=1734678476" alt="1">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l2.jpg?t=1734678478" alt="2">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l3.jpg?t=1734678481" alt="3">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l4.jpg?t=1734678482" alt="4">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l5.jpg?t=1734678484" alt="5">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l6.jpg?t=1734678486" alt="6">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l7.jpg?t=1734678489" alt="7">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l8.jpg?t=1734678491" alt="8">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l9.jpg?t=1734678493" alt="9">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l10.jpg?t=1734678496" alt="10">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l11.jpg?t=1734678499" alt="11">
-      <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l12.jpg?t=1734678502" alt="12">
-
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l1.jpg?t=1734678476"
+        alt="1"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l2.jpg?t=1734678478"
+        alt="2"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l3.jpg?t=1734678481"
+        alt="3"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l4.jpg?t=1734678482"
+        alt="4"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l5.jpg?t=1734678484"
+        alt="5"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l6.jpg?t=1734678486"
+        alt="6"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l7.jpg?t=1734678489"
+        alt="7"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l8.jpg?t=1734678491"
+        alt="8"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l9.jpg?t=1734678493"
+        alt="9"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l10.jpg?t=1734678496"
+        alt="10"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l11.jpg?t=1734678499"
+        alt="11"
+      />
+    </div>
+    <div class="liked-image-container">
+      <img
+        src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/l12.jpg?t=1734678502"
+        alt="12"
+      />
+    </div>
   </div>
 </section>
+
 <script>
-  
-  document.addEventListener('DOMContentLoaded', function () {
-  const slider = document.querySelector('.categoryprslider');
+  document.addEventListener("DOMContentLoaded", function () {
+    const slider = document.querySelector(".categoryprslider");
 
-  // Initialize Slick slider
-  $(slider).slick({
-    centerMode: false,
-    pauseOnHover: false,
-    pauseOnFocus: false,
-    dots: false,
-    arrows: false,
-    slidesToScroll: 1,
-    slidesToShow: 4,
-    infinite: false,
-    swipeToSlide: true,
-    draggable: true,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          arrows: false,
-          centerMode: true,
-          centerPadding: "7%",
-          slidesToScroll: 1,
-          slidesToShow: 3
-        }
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          arrows: false,
-          centerMode: true,
-          centerPadding: "7%",
-          slidesToScroll: 1,
-          slidesToShow: 3
-        }
-      }
-    ]
-  });
-
-  // Function to update styles dynamically
-  function updateSlideStyles(currentSlide) {
-    const allSlides = slider.querySelectorAll('.slick-slide');
-    
-    allSlides.forEach((slide, index) => {
-      const position = index - currentSlide; // Calculate relative position
-      let rotation = 0;
-
-      // Assign rotation based on position
-      if (position === 2) rotation = 5; // 3rd visible slide
-      else if (position === 3) rotation = 10; // 4th visible slide
-      else if (position === 4) rotation = 15; // 5th visible slide
-
-      slide.style.transform = `rotate(${rotation}deg)`;
+    // Initialize Slick slider
+    $(slider).slick({
+      centerMode: false,
+      pauseOnHover: false,
+      pauseOnFocus: false,
+      dots: false,
+      arrows: false,
+      slidesToScroll: 1,
+      slidesToShow: 4.3,
+      infinite: false,
+      swipeToSlide: true,
+      draggable: true,
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: {
+            arrows: false,
+            centerMode: true,
+            centerPadding: "7%",
+            slidesToScroll: 1,
+            slidesToShow: 3,
+          },
+        },
+        {
+          breakpoint: 480,
+          settings: {
+            arrows: false,
+            centerMode: true,
+            centerPadding: "7%",
+            slidesToScroll: 1,
+            slidesToShow: 3,
+          },
+        },
+      ],
     });
-  }
 
-  // Add an event listener for when the slider begins changing
-  $(slider).on('beforeChange', function (event, slick, currentSlide, nextSlide) {
-    updateSlideStyles(nextSlide); // Use the upcoming slide index
+
+    // Function to update styles dynamically
+    function updateSlideStyles(currentSlide) {
+      const allSlides = slider.querySelectorAll(".slick-slide");
+
+      allSlides.forEach((slide, index) => {
+        const position = index - currentSlide; // Calculate relative position
+        let rotation = 0;
+
+        // Assign rotation based on position
+        if (position === 2) rotation = 5; // 3rd visible slide
+        else if (position === 3) rotation = 10; // 4th visible slide
+        else if (position === 4) rotation = 15; // 5th visible slide
+
+        console.log(
+          `Slide ${index} position: ${position}, rotation: ${rotation}`
+        );
+        slide.style.transform = `rotate(${rotation}deg)`;
+      });
+    }
+
+    // Add an event listener for when the slider begins changing
+    $(slider).on(
+      "beforeChange",
+      function (event, slick, currentSlide, nextSlide) {
+        console.log(
+          `Slider change detected: currentSlide = ${currentSlide}, nextSlide = ${nextSlide}`
+        );
+        updateSlideStyles(nextSlide); // Use the upcoming slide index
+      }
+    );
+
+    // Initial styles setup
+    updateSlideStyles(0);
   });
-
-  // Initial styles setup
-  updateSlideStyles(0);
-});
-
-
 </script>
