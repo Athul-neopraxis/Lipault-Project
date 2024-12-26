@@ -47,7 +47,6 @@
     bottom: 0px;
     width: 62%;
     background-size: cover;
-    z-index: 100;
 }
 
 .footer-info-newsletter{
@@ -87,7 +86,7 @@
     background-color: #fff;
     border: none;
     border-radius: 8px !important;
-    color: #1a1616;
+    color: #ff0000;
     cursor: pointer;
     font-family: Poppins, Helvetica, Arial, sans-serif;
     font-size: 12px;
@@ -98,7 +97,14 @@
     padding: 15px 20px;
     text-align: center;
     margin-top: 3px;
+    z-index: 100;
 }
+
+.form-prefixPostfix-button--postfix:hover{
+    background-color: #1a1616 !important;
+    color: #fff !important;
+}
+
 @media (max-width: 1024px) {
 
     .footer-info-col-newsletter {
