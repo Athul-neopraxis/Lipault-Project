@@ -75,8 +75,43 @@
 
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px){
+  .liked-image-container{
+    margin: 30px;
+  }
+
+  .liked-slick-featured{
+    .slick-track{
+      padding: 0;
+    }
+  }
+
+
+}
+
+@media (max-width: 480px) {
   .slick-nav{
     display: none;
   }
+
+  .liked-slick-featured{
+    .slick-track{
+      padding: 0;
+    }
+  }
+
+  .liked-image-container img {
+    max-height: 400px;
+    max-width: 200px;
+  }
+
+  .instagram-icon {
+    width: 13px; /* Adjust size as needed */
+    height: 13px;
+  }
+  
+  .liked-image-container{
+    margin: 30px;
+  }
+
 }
