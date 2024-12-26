@@ -4,6 +4,8 @@
 
 .liked-image-container{
   transition: transform 0.5s ease-out;
+  position: relative;
+  display: inline-block;
 }
 
 .liked-image-container img {
@@ -23,4 +25,24 @@
 
 #sd-simple-text-editable-7a8ad3c7-d9ea-402a-bee8-d780ae311f7a {
   letter-spacing: -2px;
+}
+
+.icon-container {
+  position: absolute;
+  top: 15px; /* Adjust as needed */
+  left: 15px; /* Adjust as needed */
+  z-index: 10;
+}
+
+.instagram-icon {
+  width: 18px; /* Adjust size as needed */
+  height: 18px;
+  object-fit: contain;
+  border-radius: unset !important;
+}
+
+.main-image {
+  display: block;
+  width: 100%; /* Adjust based on the container size */
+  height: auto;
 }
