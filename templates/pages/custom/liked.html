@@ -194,80 +194,99 @@
     </div>
   </div>
 </section>
-
+<div class="slick-nav">
+  <div class="custom-prev">
+    <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/left-arrow.png?t=1735216737" alt="">
+  </div>
+  <div class="custom-next">
+    <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/right-arrow.png?t=1735216564" alt="">
+  </div>
+</div>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    const slider = document.querySelector(".categoryprslider");
+  const slider = document.querySelector(".categoryprslider");
 
-    // Initialize Slick slider
-    $(slider).slick({
-      centerMode: false,
-      pauseOnHover: false,
-      pauseOnFocus: false,
-      dots: false,
-      arrows: false,
-      slidesToScroll: 1,
-      slidesToShow: 4.3,
-      infinite: false,
-      swipeToSlide: true,
-      draggable: true,
-      responsive: [
-        {
-          breakpoint: 768,
-          settings: {
-            arrows: false,
-            centerMode: true,
-            centerPadding: "7%",
-            slidesToScroll: 1,
-            slidesToShow: 3,
-          },
+  // Initialize Slick slider
+  $(slider).slick({
+    centerMode: false,
+    pauseOnHover: false,
+    pauseOnFocus: false,
+    dots: false,
+    arrows: false, // Disable default arrows
+    slidesToScroll: 1,
+    slidesToShow: 4.3,
+    infinite: false,
+    swipeToSlide: true,
+    draggable: true,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          arrows: false,
+          centerMode: true,
+          centerPadding: "7%",
+          slidesToScroll: 1,
+          slidesToShow: 3,
         },
-        {
-          breakpoint: 480,
-          settings: {
-            arrows: false,
-            centerMode: true,
-            centerPadding: "7%",
-            slidesToScroll: 1,
-            slidesToShow: 3,
-          },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          arrows: false,
+          centerMode: true,
+          centerPadding: "7%",
+          slidesToScroll: 1,
+          slidesToShow: 3,
         },
-      ],
-    });
-
-
-    // Function to update styles dynamically
-    function updateSlideStyles(currentSlide) {
-      const allSlides = slider.querySelectorAll(".slick-slide");
-
-      allSlides.forEach((slide, index) => {
-        const position = index - currentSlide; // Calculate relative position
-        let rotation = 0;
-
-        // Assign rotation based on position
-        if (position === 2) rotation = 5; // 3rd visible slide
-        else if (position === 3) rotation = 10; // 4th visible slide
-        else if (position === 4) rotation = 15; // 5th visible slide
-
-        console.log(
-          `Slide ${index} position: ${position}, rotation: ${rotation}`
-        );
-        slide.style.transform = `rotate(${rotation}deg)`;
-      });
-    }
-
-    // Add an event listener for when the slider begins changing
-    $(slider).on(
-      "beforeChange",
-      function (event, slick, currentSlide, nextSlide) {
-        console.log(
-          `Slider change detected: currentSlide = ${currentSlide}, nextSlide = ${nextSlide}`
-        );
-        updateSlideStyles(nextSlide); // Use the upcoming slide index
-      }
-    );
-
-    // Initial styles setup
-    updateSlideStyles(0);
+      },
+    ],
   });
+
+  // Custom next and previous button functionality
+  const prevButton = document.querySelector('.custom-prev');
+  const nextButton = document.querySelector('.custom-next');
+
+  prevButton.addEventListener('click', function () {
+    $(slider).slick('slickPrev');
+  });
+
+  nextButton.addEventListener('click', function () {
+    $(slider).slick('slickNext');
+  });
+
+  // Function to update styles dynamically
+  function updateSlideStyles(currentSlide) {
+    const allSlides = slider.querySelectorAll(".slick-slide");
+
+    allSlides.forEach((slide, index) => {
+      const position = index - currentSlide; // Calculate relative position
+      let rotation = 0;
+
+      // Assign rotation based on position
+      if (position === 2) rotation = 5; // 3rd visible slide
+      else if (position === 3) rotation = 10; // 4th visible slide
+      else if (position === 4) rotation = 15; // 5th visible slide
+
+      console.log(
+        `Slide ${index} position: ${position}, rotation: ${rotation}`
+      );
+      slide.style.transform = `rotate(${rotation}deg)`;
+    });
+  }
+
+  // Add an event listener for when the slider begins changing
+  $(slider).on(
+    "beforeChange",
+    function (event, slick, currentSlide, nextSlide) {
+      console.log(
+        `Slider change detected: currentSlide = ${currentSlide}, nextSlide = ${nextSlide}`
+      );
+      updateSlideStyles(nextSlide); // Use the upcoming slide index
+    }
+  );
+
+  // Initial styles setup
+  updateSlideStyles(0);
+});
+
 </script>
