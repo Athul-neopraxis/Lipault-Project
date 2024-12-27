@@ -242,16 +242,49 @@
     ],
   });
 
-  // Custom next and previous button functionality
-  const prevButton = document.querySelector('.custom-prev');
-  const nextButton = document.querySelector('.custom-next');
+  const prevButton = document.querySelector(".custom-prev");
+  const nextButton = document.querySelector(".custom-next");
 
-  prevButton.addEventListener('click', function () {
-    $(slider).slick('slickPrev');
+  // Function to update arrow visibility
+  function updateArrowVisibility(currentSlide, totalSlides) {
+    const slidesToShow = $(slider).slick("slickGetOption", "slidesToShow");
+
+    // Show or hide left arrow
+    if (currentSlide === 0) {
+      prevButton.style.visibility = "hidden"; // Hide left arrow
+      prevButton.style.pointerEvents = "none"; // Disable interaction
+    } else {
+      prevButton.style.visibility = "visible"; // Show left arrow
+      prevButton.style.pointerEvents = "auto"; // Enable interaction
+    }
+
+    // Show or hide right arrow
+    if (currentSlide >= totalSlides - slidesToShow) {
+      nextButton.style.visibility = "hidden"; // Hide right arrow
+      nextButton.style.pointerEvents = "none"; // Disable interaction
+    } else {
+      nextButton.style.visibility = "visible"; // Show right arrow
+      nextButton.style.pointerEvents = "auto"; // Enable interaction
+    }
+  }
+
+  // Update arrows initially
+  const totalSlides = $(slider).slick("getSlick").slideCount;
+  updateArrowVisibility(0, totalSlides);
+
+  // Event listener for previous button
+  prevButton.addEventListener("click", function () {
+    $(slider).slick("slickPrev");
   });
 
-  nextButton.addEventListener('click', function () {
-    $(slider).slick('slickNext');
+  // Event listener for next button
+  nextButton.addEventListener("click", function () {
+    $(slider).slick("slickNext");
+  });
+
+  // Listen for slider change and update arrows
+  $(slider).on("afterChange", function (event, slick, currentSlide) {
+    updateArrowVisibility(currentSlide, totalSlides);
   });
 
   // Function to update styles dynamically based on the scroll and visibility of images
