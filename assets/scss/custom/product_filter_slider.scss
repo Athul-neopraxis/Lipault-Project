@@ -12,16 +12,27 @@
     text-transform: none;
 }
 
+.filter-slider-col-container {
+   .slick-track{
+    height: 600px;
+    background-color: aqua;
+    cursor: grab;
+   }
+}
+
 
 .filter-slider-col{
     background-color: #f5f5f7;
+    width: 250px;
+    height: 290px;
     margin: 10px;
-    display: flex;
+    display: flex !important;
     justify-content: center;
+    border-radius: 8px;
 }
 
 .filter-slider-col img{
-    width: 200px;
+    width: auto;
     height: auto;
 }
 
