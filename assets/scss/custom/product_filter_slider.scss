@@ -15,24 +15,81 @@
 .filter-slider-col-container {
    .slick-track{
     height: 600px;
-    background-color: aqua;
     cursor: grab;
    }
 }
 
 
-.filter-slider-col{
+.scroll-image-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between images */
+    animation: scrollUp 20s linear infinite;
+}
+
+.scroll-image-column:hover {
+    animation-play-state: paused;
+}
+
+.scroll-image-column-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Space between images */
+    animation: scrollDown 20s linear infinite;
+}
+
+.scroll-image-column-2:hover {
+    animation-play-state: paused;
+}
+
+.scroll-image-column img , .scroll-image-column-2 img {
+    width: auto; 
+    max-width: 200px;
     background-color: #f5f5f7;
-    width: 250px;
-    height: 290px;
-    margin: 10px;
-    display: flex !important;
+    margin: 20px 0;
+}
+
+.color-filter-container{
+    display: flex;
+    gap: 30px;
+    margin-bottom: 55px;
     justify-content: center;
-    border-radius: 8px;
+    color: #5e5b5b;
+    font-family: Poppins, Helvetica, Arial, sans-serif;
+    font-size: 21px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
 }
 
-.filter-slider-col img{
-    width: auto;
-    height: auto;
+.color-filter-blue:active, .active{
+    color: blue;
+}
+.color-filter-black:active{
+    color: black;
+}
+.color-filter-green:active{
+    color: green;
+}
+.color-filter-red:active{
+    color: red;
 }
 
+@keyframes scrollUp {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes scrollDown {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
