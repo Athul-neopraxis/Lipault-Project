@@ -147,3 +147,49 @@
     transform: translateY(0%);
   }
 }
+
+@media (max-width: 1000px) {
+  .filter-slider-product-name {
+    width: 150px;
+  }
+
+  .filter-slider-product-image {
+    width: 165px;
+    padding: 10px;
+  }
+
+  .color-filter-container {
+    font-size: 16px;
+  }
+
+  .color-picker-text{
+      font-size: 28px;
+      margin-top: 6rem;
+  }
+    
+}
+
+@media (max-width: 768px) {
+  .filter-slider-col-container {
+    .slick-track {
+      height: 450px;
+    }
+  }
+    .filter-slider-product-name {
+      width: 150px;
+    }
+
+    .filter-slider-product-image {
+      width: 165px;
+      padding: 10px;
+    }
+
+    .color-filter-container {
+      font-size: 16px;
+    }
+
+    .color-picker-text{
+        font-size: 28px;
+        margin-top: 6rem;
+    }
+}
