@@ -1,14 +1,14 @@
 <div class="color-picker-text">More like a shade of... ?</div>
 <div class="color-filter-container">
-    <div class="color-filter-blue active">Blue</div>
-    <div class="color-filter-black">Black</div>
-    <div class="color-filter-green">Green</div>
-    <div class="color-filter-red">Red</div>
+  <div class="color-filter-blue active">Blue</div>
+  <div class="color-filter-black">Black</div>
+  <div class="color-filter-green">Green</div>
+  <div class="color-filter-red">Red</div>
 </div>
 <section class="slick-featured">
-    <div
-        class="filter-slider-col-container"
-        data-slick='{
+  <div
+    class="filter-slider-col-container"
+    data-slick='{
             "centerMode": false,
             "pauseOnHover": false,
             "pauseOnFocus": false,
@@ -43,66 +43,133 @@
                 }
             ]
         }'
-    >
-        <div class="scroll-image-column">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
+  >
+    <div class="scroll-image-column">
+      {{#each products.featured}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
         </div>
-        <div class="scroll-image-column-2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 3">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 4">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-        </div>
-        <div class="scroll-image-column">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 5">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 6">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-        </div>
-        <div class="scroll-image-column-2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 7">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 8">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-        </div>
-        <div class="scroll-image-column">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 9">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1g" alt="Image 10">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-        </div>
-        <div class="scroll-image-column-2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 7">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 8">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 1">
-            <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/products/113/381/LF1__59556.1733822233.png?c=1" alt="Image 2">
-        </div>
+      </div>
+      {{/each}}
     </div>
+
+    <div class="scroll-image-column-2">
+      {{#each products.new}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column">
+      {{#each products.featured}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column-2">
+      {{#each products.new}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column">
+      {{#each products.featured}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column-2">
+      {{#each products.new}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column">
+      {{#each products.featured}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column-2">
+      {{#each products.new}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <div class="scroll-image-column">
+      {{#each products.featured}}
+      <div
+        class="scroll-image-container"
+        onmouseover="this.querySelector('img').src='{{getImage images.[1]}}'"
+        onmouseout="this.querySelector('img').src='{{getImage image}}'"
+      >
+        <div class="filter-slider-product-image">
+          <div class="filter-slider-product-name">{{name}}</div>
+          <img src="{{getImage image}}" alt="" />
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
 </section>
