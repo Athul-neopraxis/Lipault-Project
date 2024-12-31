@@ -1,97 +1,149 @@
-.color-picker-text{
-    color: #1a1616;
-    font-family: Poppins, Helvetica, Arial, sans-serif;
-    font-size: 35px;
-    font-style: normal;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.2;
-    margin-bottom: 35px;
-    text-align: center;
-    text-decoration: none;
-    text-transform: none;
+.color-picker-text {
+  color: #1a1616;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-size: 35px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin-bottom: 35px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
 }
 
 .filter-slider-col-container {
-   .slick-track{
+  .slick-track {
     gap: 20px;
     height: 600px;
     cursor: grab;
-   }
-   
-   .slick-track:active {
+  }
+
+  .slick-track:active {
     cursor: grabbing;
- }
+  }
 }
 
 .scroll-image-column {
-    display: flex;
-    flex-direction: column;
-    animation: scrollUp 10s linear infinite;
+  display: flex;
+  flex-direction: column;
+  animation: scrollUp 10s linear infinite;
 }
 
 .scroll-image-column:hover {
-    animation-play-state: paused;
+  animation-play-state: paused;
 }
 
 .scroll-image-column-2 {
-    display: flex;
-    flex-direction: column;
-    animation: scrollDown 10s linear infinite;
+  display: flex;
+  flex-direction: column;
+  animation: scrollDown 10s linear infinite;
 }
 
 .scroll-image-column-2:hover {
-    animation-play-state: paused;
+  animation-play-state: paused;
 }
 
-.scroll-image-column img , .scroll-image-column-2 img {
-    width: auto; 
-    max-width: 250px;
-    background-color: #f8f8fa;
-    margin: 20px 0;
+.filter-slider-product-name {
+  color: #1a1616;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 1.2;
+  background: #fff;
+  padding: 10px !important;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 200px;
+  text-align: center;
 }
 
-.color-filter-container{
-    display: flex;
-    gap: 30px;
-    margin-bottom: 55px;
-    justify-content: center;
-    color: #5e5b5b;
-    font-family: Poppins, Helvetica, Arial, sans-serif;
-    font-size: 21px;
-    font-style: normal;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.2;
+.filter-slider-product-name:hover {
+  color: #fff !important;
+  background: #1a1616 !important;
 }
 
-.color-filter-blue:active, .active{
-    color: blue;
+.filter-slider-product-image {
+  width: 250px;
+  height: auto;
+  border-radius: 10px;
+  background: #f8f8fa;
+  padding: 30px;
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
-.color-filter-black:active{
-    color: black;
+
+.scroll-image-container img {
+  transition: opacity 0.3s ease-in-out;
 }
-.color-filter-green:active{
-    color: green;
+
+.scroll-image-container img:hover {
+  content: attr(data-hover-src);
 }
-.color-filter-red:active{
-    color: red;
+
+.scroll-image-column .filter-slider-product-name {
+  display: none;
+  background-color: #fff;
+  color: #1a1616;
+  padding: 5px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+}
+
+.scroll-image-column-2 .filter-slider-product-name {
+  display: none;
+}
+
+.scroll-image-container:hover .filter-slider-product-name {
+  display: block;
+}
+
+.color-filter-container {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 55px;
+  justify-content: center;
+  color: #5e5b5b;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-size: 21px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.color-filter-blue:active,
+.active {
+  color: blue;
+}
+.color-filter-black:active {
+  color: black;
+}
+.color-filter-green:active {
+  color: green;
+}
+.color-filter-red:active {
+  color: red;
 }
 
 @keyframes scrollUp {
-    0% {
-        transform: translateY(0%);
-    }
-    100% {
-        transform: translateY(-50%);
-    }
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
 }
 
 @keyframes scrollDown {
-    0% {
-        transform: translateY(-50%);
-    }
-    100% {
-        transform: translateY(0%);
-    }
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
 }
