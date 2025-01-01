@@ -210,7 +210,7 @@ export default class ProductConfigurator extends PageManager {
         // Recursive function to fetch products for categories and subcategories
         const fetchProductsForCategory = (category, columnIndex) => {
           console.log(`Processing category: ${category.name}, Column Index: ${columnIndex}`);
-  
+        
           return fetch("/graphql", {
             method: "POST",
             credentials: "same-origin",
@@ -246,60 +246,80 @@ export default class ProductConfigurator extends PageManager {
             .then((response) => response.json())
             .then((categoryData) => {
               const products = categoryData.data.site.category.products.edges;
-  
+        
               if (products.length === 0) {
                 console.warn(`No products found for category: ${category.name}`);
                 return false;
               }
-  
+        
               // Create a new column for the current category
               const categoryColumn = document.createElement("div");
               categoryColumn.classList.add("scroll-image-column");
-              categoryColumn.innerHTML = `
-              `;
-  
+              categoryColumn.innerHTML = ` `;
+        
               // Append product HTML to the column
               const productHTML = products
                 .map((productEdge) => {
                   const product = productEdge.node;
                   const productName = product.name;
-                  const productImage = product.images.edges[0]?.node.urlOriginal || "";
-  
+                  const productImages = product.images.edges.map(
+                    (imageEdge) => imageEdge.node.urlOriginal
+                  );
+        
+                  const productImage = productImages[0] || "";
+        
                   return `
                     <div class="scroll-image-container">
                       <div class="filter-slider-product-image">
                         <div class="filter-slider-product-name">${productName}</div>
-                        <img src="${productImage}" alt="${productName}" />
+                        <img src="${productImage}" alt="${productName}" class="product-image" data-images='${JSON.stringify(productImages)}' />
                       </div>
                     </div>
                   `;
                 })
                 .join("");
-  
+        
               categoryColumn.innerHTML += productHTML;
               parentContainer.appendChild(categoryColumn);
-
-              categoryColumn.addEventListener('mouseover', () => {
+        
+              // Event listener for hover to change image
+              categoryColumn.addEventListener('mouseover', (event) => {
+                const imgElement = event.target.closest('img');
+                if (imgElement) {
+                  const images = JSON.parse(imgElement.getAttribute('data-images'));
+                  if (images.length > 1) {
+                    const currentImageIndex = images.indexOf(imgElement.src);
+                    const nextImageIndex = (currentImageIndex + 1) % images.length;
+                    imgElement.src = images[nextImageIndex];
+                  }
+                }
                 categoryColumn.style.animationPlayState = 'paused';
               });
-  
-              categoryColumn.addEventListener('mouseout', () => {
+        
+              categoryColumn.addEventListener('mouseout', (event) => {
+                const imgElement = event.target.closest('img');
+                if (imgElement) {
+                  const images = JSON.parse(imgElement.getAttribute('data-images'));
+                  if (images.length > 0) {
+                    imgElement.src = images[0]; // Reset to the first image
+                  }
+                }
                 categoryColumn.style.animationPlayState = 'running';
               });
-  
+        
               // Recursively fetch products for subcategories
               if (category.children && category.children.length > 0) {
                 console.log(`Processing subcategories for: ${category.name}`);
-  
+        
                 const subcategoryPromises = category.children.map((childCategory) =>
                   fetchProductsForCategory(childCategory, columnIndex + 1)
                 );
-  
+        
                 return Promise.all(subcategoryPromises).then((results) => {
                   return results.some((hasProducts) => hasProducts);
                 });
               }
-  
+        
               return true; // Current category has products
             })
             .catch((error) => {
@@ -307,6 +327,7 @@ export default class ProductConfigurator extends PageManager {
               return false;
             });
         };
+        
   
         // Fetch products for main categories
         const categoryPromises = categoryTree.map((category, index) =>
