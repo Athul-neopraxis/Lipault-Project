@@ -9,6 +9,7 @@ export default class ProductConfigurator extends PageManager {
 
   onReady() {
     this.getVariants();
+    this.getCategories();
   }
 
   getVariants() {
@@ -83,8 +84,6 @@ export default class ProductConfigurator extends PageManager {
           };
         });
 
-        console.log("Color Variants:", variants);
-
         variants.forEach((variant) => {
           const cardBody = document.querySelector(
             `.card-body[data-product-name="${variant.name}"]`
@@ -106,8 +105,6 @@ export default class ProductConfigurator extends PageManager {
                 colorContainer.appendChild(swatch);
               });
             }
-            console.log("variantImage>>>>", variant.images);
-            console.log("variantProductName>>>>", variant.name);
           }
         });
         const swatches = document.querySelectorAll(".color-swatch");
@@ -129,7 +126,6 @@ export default class ProductConfigurator extends PageManager {
                 (image) => image.color === colorName
               )?.imageUrl;
 
-              console.log("Corresponding Image URL:", correspondingImage);
 
               const cardBody = this.closest(".card-body");
               const featuredCardContainer = cardBody.closest(
@@ -160,4 +156,178 @@ export default class ProductConfigurator extends PageManager {
         console.error("Error fetching variants:", error);
       });
   }
+
+  getCategories() {
+    fetch("/graphql", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${this.accesstoken}`,
+      },
+      body: JSON.stringify({
+        query: `
+          query {
+            site {
+              categoryTree {
+                name
+                entityId
+                children {
+                  name
+                  entityId
+                  children {
+                    name
+                    entityId
+                  }
+                }
+              }
+            }
+          }
+        `,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        const categoryTree = data.data.site.categoryTree;
+        console.log("Category Tree:", categoryTree);
+  
+        if (!categoryTree || categoryTree.length === 0) {
+          console.error("Category tree is empty or undefined.");
+          return;
+        }
+  
+        // Get the container for appending columns
+        const parentContainer = document.querySelector(
+          ".filter-slider-col-container.cm-category-append-section"
+        );
+        if (!parentContainer) {
+          console.error(
+            "Parent container not found. Ensure the 'filter-slider-col-container cm-category-append-section' element exists."
+          );
+          return;
+        }
+  
+        // Recursive function to fetch products for categories and subcategories
+        const fetchProductsForCategory = (category, columnIndex) => {
+          console.log(`Processing category: ${category.name}, Column Index: ${columnIndex}`);
+  
+          return fetch("/graphql", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${this.accesstoken}`,
+            },
+            body: JSON.stringify({
+              query: `
+                query {
+                  site {
+                    category(entityId: ${category.entityId}) {
+                      products {
+                        edges {
+                          node {
+                            images {
+                              edges {
+                                node {
+                                  urlOriginal
+                                }
+                              }
+                            }
+                            name
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              `,
+            }),
+          })
+            .then((response) => response.json())
+            .then((categoryData) => {
+              const products = categoryData.data.site.category.products.edges;
+  
+              if (products.length === 0) {
+                console.warn(`No products found for category: ${category.name}`);
+                return false;
+              }
+  
+              // Create a new column for the current category
+              const categoryColumn = document.createElement("div");
+              categoryColumn.classList.add("scroll-image-column");
+              categoryColumn.innerHTML = `
+              `;
+  
+              // Append product HTML to the column
+              const productHTML = products
+                .map((productEdge) => {
+                  const product = productEdge.node;
+                  const productName = product.name;
+                  const productImage = product.images.edges[0]?.node.urlOriginal || "";
+  
+                  return `
+                    <div class="scroll-image-container">
+                      <div class="filter-slider-product-image">
+                        <div class="filter-slider-product-name">${productName}</div>
+                        <img src="${productImage}" alt="${productName}" />
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("");
+  
+              categoryColumn.innerHTML += productHTML;
+              parentContainer.appendChild(categoryColumn);
+
+              categoryColumn.addEventListener('mouseover', () => {
+                categoryColumn.style.animationPlayState = 'paused';
+              });
+  
+              categoryColumn.addEventListener('mouseout', () => {
+                categoryColumn.style.animationPlayState = 'running';
+              });
+  
+              // Recursively fetch products for subcategories
+              if (category.children && category.children.length > 0) {
+                console.log(`Processing subcategories for: ${category.name}`);
+  
+                const subcategoryPromises = category.children.map((childCategory) =>
+                  fetchProductsForCategory(childCategory, columnIndex + 1)
+                );
+  
+                return Promise.all(subcategoryPromises).then((results) => {
+                  return results.some((hasProducts) => hasProducts);
+                });
+              }
+  
+              return true; // Current category has products
+            })
+            .catch((error) => {
+              console.error(`Error processing category ${category.name}:`, error);
+              return false;
+            });
+        };
+  
+        // Fetch products for main categories
+        const categoryPromises = categoryTree.map((category, index) =>
+          fetchProductsForCategory(category, index + 1)
+        );
+  
+        Promise.all(categoryPromises).then(() => {
+          console.log("Finished loading all categories.");
+  
+          // Reinitialize Slick Slider after content is added
+          if (typeof $ !== "undefined" && $.fn.slick) {
+            $(parentContainer).slick("unslick"); // Destroy previous instance if any
+            $(parentContainer).slick(); // Reinitialize slider
+          } else {
+            console.error("Slick Slider not found or not loaded.");
+          }
+        });
+      })
+      .catch((error) => {
+        console.error("Error fetching category tree:", error);
+      });
+  }
+  
 }
