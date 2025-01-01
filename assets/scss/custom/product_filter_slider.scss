@@ -30,19 +30,15 @@
   animation: scrollUp 10s linear infinite;
 }
 
-.scroll-image-column:hover {
-  animation-play-state: paused;
+
+.scroll-image-column:nth-child(odd) {
+  animation: scrollUp 10s linear infinite;
 }
 
-.scroll-image-column-2 {
-  display: flex;
-  flex-direction: column;
+.scroll-image-column:nth-child(even) {
   animation: scrollDown 10s linear infinite;
 }
 
-.scroll-image-column-2:hover {
-  animation-play-state: paused;
-}
 
 .filter-slider-product-name {
   color: #1a1616;

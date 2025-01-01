@@ -321,9 +321,7 @@
         else if (position === 4) rotation = 15; // 5th visible image
       }
 
-      console.log(
-        `Slide ${index} position: ${position}, rotation: ${rotation}`
-      );
+     
       slide.style.transform = `rotate(${rotation}deg)`;
     });
   }
@@ -332,9 +330,6 @@
   $(slider).on(
     "beforeChange",
     function (event, slick, currentSlide, nextSlide) {
-      console.log(
-        `Slider change detected: currentSlide = ${currentSlide}, nextSlide = ${nextSlide}`
-      );
       updateSlideStyles(nextSlide); // Use the upcoming slide index
     }
   );
