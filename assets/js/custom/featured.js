@@ -381,11 +381,19 @@ export default class ProductConfigurator extends PageManager {
 
         document.querySelectorAll(".color-filter").forEach((colorFilter) => {
           colorFilter.addEventListener("click", (event) => {
-            const selectedColor = event.target
-              .getAttribute("data-color")
-              .toLowerCase();
-            console.log("Selected Color:", selectedColor);
-          
+            const selectedColor = event.target.getAttribute("data-color").toLowerCase();
+            
+            // Reset all filters to their default state
+            document.querySelectorAll(".color-filter").forEach((filter) => {
+              filter.classList.remove("selected");
+              filter.style.color = ""; // Reset text color to default
+              filter.style.backgroundColor = ""; // Reset background color
+            });
+        
+            // Set the clicked filter's text color and background
+            event.target.classList.add("selected");
+            event.target.style.color = selectedColor;  // Change text color to match the filter's color
+
             const allColumns = document.querySelectorAll(".scroll-image-column");
             allColumns.forEach((column) => {
               const productContainers = column.querySelectorAll(
