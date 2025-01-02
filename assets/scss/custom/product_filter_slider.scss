@@ -12,6 +12,10 @@
   text-transform: none;
 }
 
+.color-filter.selected {
+  color: currentColor; /* Set text color to the current color (in this case, from the data-color) */
+}
+
 .filter-slider-col-container {
   .slick-track {
     gap: 20px;
@@ -110,19 +114,6 @@
   line-height: 1.2;
 }
 
-.color-filter-blue:active,
-.active {
-  color: blue;
-}
-.color-filter-black:active {
-  color: black;
-}
-.color-filter-green:active {
-  color: green;
-}
-.color-filter-red:active {
-  color: red;
-}
 
 @keyframes scrollUp {
   0% {
