@@ -10,6 +10,7 @@ export default class ProductConfigurator extends PageManager {
   onReady() {
     this.getVariants();
     this.getCategories();
+    this.addFilterListeners();
   }
 
   getVariants() {
@@ -126,7 +127,6 @@ export default class ProductConfigurator extends PageManager {
                 (image) => image.color === colorName
               )?.imageUrl;
 
-
               const cardBody = this.closest(".card-body");
               const featuredCardContainer = cardBody.closest(
                 ".featured-card-container"
@@ -190,12 +190,12 @@ export default class ProductConfigurator extends PageManager {
       .then((data) => {
         const categoryTree = data.data.site.categoryTree;
         console.log("Category Tree:", categoryTree);
-  
+
         if (!categoryTree || categoryTree.length === 0) {
           console.error("Category tree is empty or undefined.");
           return;
         }
-  
+
         // Get the container for appending columns
         const parentContainer = document.querySelector(
           ".filter-slider-col-container.cm-category-append-section"
@@ -206,11 +206,13 @@ export default class ProductConfigurator extends PageManager {
           );
           return;
         }
-  
+
         // Recursive function to fetch products for categories and subcategories
         const fetchProductsForCategory = (category, columnIndex) => {
-          console.log(`Processing category: ${category.name}, Column Index: ${columnIndex}`);
-        
+          console.log(
+            `Processing category: ${category.name}, Column Index: ${columnIndex}`
+          );
+
           return fetch("/graphql", {
             method: "POST",
             credentials: "same-origin",
@@ -246,17 +248,19 @@ export default class ProductConfigurator extends PageManager {
             .then((response) => response.json())
             .then((categoryData) => {
               const products = categoryData.data.site.category.products.edges;
-        
+
               if (products.length === 0) {
-                console.warn(`No products found for category: ${category.name}`);
+                console.warn(
+                  `No products found for category: ${category.name}`
+                );
                 return false;
               }
-        
+
               // Create a new column for the current category
               const categoryColumn = document.createElement("div");
               categoryColumn.classList.add("scroll-image-column");
               categoryColumn.innerHTML = ` `;
-        
+
               // Append product HTML to the column
               const productHTML = products
                 .map((productEdge) => {
@@ -265,78 +269,88 @@ export default class ProductConfigurator extends PageManager {
                   const productImages = product.images.edges.map(
                     (imageEdge) => imageEdge.node.urlOriginal
                   );
-        
+
                   const productImage = productImages[0] || "";
-        
+
                   return `
                     <div class="scroll-image-container">
                       <div class="filter-slider-product-image">
                         <div class="filter-slider-product-name">${productName}</div>
-                        <img src="${productImage}" alt="${productName}" class="product-image" data-images='${JSON.stringify(productImages)}' />
+                        <img src="${productImage}" alt="${productName}" class="product-image" data-images='${JSON.stringify(
+                    productImages
+                  )}' />
                       </div>
                     </div>
                   `;
                 })
                 .join("");
-        
+
               categoryColumn.innerHTML += productHTML;
               parentContainer.appendChild(categoryColumn);
-        
+
               // Event listener for hover to change image
-              categoryColumn.addEventListener('mouseover', (event) => {
-                const imgElement = event.target.closest('img');
+              categoryColumn.addEventListener("mouseover", (event) => {
+                const imgElement = event.target.closest("img");
                 if (imgElement) {
-                  const images = JSON.parse(imgElement.getAttribute('data-images'));
+                  const images = JSON.parse(
+                    imgElement.getAttribute("data-images")
+                  );
                   if (images.length > 1) {
                     const currentImageIndex = images.indexOf(imgElement.src);
-                    const nextImageIndex = (currentImageIndex + 1) % images.length;
+                    const nextImageIndex =
+                      (currentImageIndex + 1) % images.length;
                     imgElement.src = images[nextImageIndex];
                   }
                 }
-                categoryColumn.style.animationPlayState = 'paused';
+                categoryColumn.style.animationPlayState = "paused";
               });
-        
-              categoryColumn.addEventListener('mouseout', (event) => {
-                const imgElement = event.target.closest('img');
+
+              categoryColumn.addEventListener("mouseout", (event) => {
+                const imgElement = event.target.closest("img");
                 if (imgElement) {
-                  const images = JSON.parse(imgElement.getAttribute('data-images'));
+                  const images = JSON.parse(
+                    imgElement.getAttribute("data-images")
+                  );
                   if (images.length > 0) {
                     imgElement.src = images[0]; // Reset to the first image
                   }
                 }
-                categoryColumn.style.animationPlayState = 'running';
+                categoryColumn.style.animationPlayState = "running";
               });
-        
+
               // Recursively fetch products for subcategories
               if (category.children && category.children.length > 0) {
                 console.log(`Processing subcategories for: ${category.name}`);
-        
-                const subcategoryPromises = category.children.map((childCategory) =>
-                  fetchProductsForCategory(childCategory, columnIndex + 1)
+
+                const subcategoryPromises = category.children.map(
+                  (childCategory) =>
+                    fetchProductsForCategory(childCategory, columnIndex + 1)
                 );
-        
+
                 return Promise.all(subcategoryPromises).then((results) => {
                   return results.some((hasProducts) => hasProducts);
                 });
               }
-        
+
               return true; // Current category has products
             })
             .catch((error) => {
-              console.error(`Error processing category ${category.name}:`, error);
+              console.error(
+                `Error processing category ${category.name}:`,
+                error
+              );
               return false;
             });
         };
-        
-  
+
         // Fetch products for main categories
         const categoryPromises = categoryTree.map((category, index) =>
           fetchProductsForCategory(category, index + 1)
         );
-  
+
         Promise.all(categoryPromises).then(() => {
           console.log("Finished loading all categories.");
-  
+
           // Reinitialize Slick Slider after content is added
           if (typeof $ !== "undefined" && $.fn.slick) {
             $(parentContainer).slick("unslick"); // Destroy previous instance if any
@@ -350,5 +364,4 @@ export default class ProductConfigurator extends PageManager {
         console.error("Error fetching category tree:", error);
       });
   }
-  
 }

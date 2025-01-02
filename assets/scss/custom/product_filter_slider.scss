@@ -30,7 +30,6 @@
   animation: scrollUp 10s linear infinite;
 }
 
-
 .scroll-image-column:nth-child(odd) {
   animation: scrollUp 10s linear infinite;
 }
@@ -38,7 +37,6 @@
 .scroll-image-column:nth-child(even) {
   animation: scrollDown 10s linear infinite;
 }
-
 
 .filter-slider-product-name {
   color: #1a1616;
@@ -158,11 +156,10 @@
     font-size: 16px;
   }
 
-  .color-picker-text{
-      font-size: 28px;
-      margin-top: 6rem;
+  .color-picker-text {
+    font-size: 28px;
+    margin-top: 6rem;
   }
-    
 }
 
 @media (max-width: 768px) {
@@ -171,21 +168,21 @@
       height: 450px;
     }
   }
-    .filter-slider-product-name {
-      width: 150px;
-    }
+  .filter-slider-product-name {
+    width: 150px;
+  }
 
-    .filter-slider-product-image {
-      width: 165px;
-      padding: 10px;
-    }
+  .filter-slider-product-image {
+    width: 165px;
+    padding: 10px;
+  }
 
-    .color-filter-container {
-      font-size: 16px;
-    }
+  .color-filter-container {
+    font-size: 16px;
+  }
 
-    .color-picker-text{
-        font-size: 28px;
-        margin-top: 6rem;
-    }
+  .color-picker-text {
+    font-size: 28px;
+    margin-top: 6rem;
+  }
 }
