@@ -3,18 +3,17 @@ import PageManager from "../theme/page-manager";
 export default class ProductConfigurator extends PageManager {
   constructor(context) {
     super(context);
-    console.log("context", context);
+    // console.log("context", context);
     this.accesstoken = context.credential;
   }
 
   onReady() {
     this.getVariants();
     this.getCategories();
-    this.addFilterListeners();
   }
 
   getVariants() {
-    console.log("Access token:", this.accesstoken);
+    // console.log("Access token:", this.accesstoken);
 
     fetch("/graphql", {
       method: "POST",
@@ -153,7 +152,7 @@ export default class ProductConfigurator extends PageManager {
         });
       })
       .catch((error) => {
-        console.error("Error fetching variants:", error);
+        // console.error("Error fetching variants:", error);
       });
   }
 
@@ -189,10 +188,10 @@ export default class ProductConfigurator extends PageManager {
       .then((response) => response.json())
       .then((data) => {
         const categoryTree = data.data.site.categoryTree;
-        console.log("Category Tree:", categoryTree);
+        // console.log("Category Tree:", categoryTree);
 
         if (!categoryTree || categoryTree.length === 0) {
-          console.error("Category tree is empty or undefined.");
+          // console.error("Category tree is empty or undefined.");
           return;
         }
 
@@ -201,17 +200,17 @@ export default class ProductConfigurator extends PageManager {
           ".filter-slider-col-container.cm-category-append-section"
         );
         if (!parentContainer) {
-          console.error(
-            "Parent container not found. Ensure the 'filter-slider-col-container cm-category-append-section' element exists."
-          );
+          // console.error(
+          //   "Parent container not found. Ensure the 'filter-slider-col-container cm-category-append-section' element exists."
+          // );
           return;
         }
 
         // Recursive function to fetch products for categories and subcategories
         const fetchProductsForCategory = (category, columnIndex) => {
-          console.log(
-            `Processing category: ${category.name}, Column Index: ${columnIndex}`
-          );
+          // console.log(
+          //   `Processing category: ${category.name}, Column Index: ${columnIndex}`
+          // );
 
           return fetch("/graphql", {
             method: "POST",
@@ -228,6 +227,7 @@ export default class ProductConfigurator extends PageManager {
                       products {
                         edges {
                           node {
+                            name
                             images {
                               edges {
                                 node {
@@ -235,7 +235,29 @@ export default class ProductConfigurator extends PageManager {
                                 }
                               }
                             }
-                            name
+                            variants {
+                              edges {
+                                node {
+                                  options {
+                                    edges {
+                                      node {
+                                        displayName
+                                        values {
+                                          edges {
+                                            node {
+                                              label
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                  defaultImage {
+                                    urlOriginal
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -250,9 +272,6 @@ export default class ProductConfigurator extends PageManager {
               const products = categoryData.data.site.category.products.edges;
 
               if (products.length === 0) {
-                console.warn(
-                  `No products found for category: ${category.name}`
-                );
                 return false;
               }
 
@@ -272,8 +291,28 @@ export default class ProductConfigurator extends PageManager {
 
                   const productImage = productImages[0] || "";
 
+                  // Assuming color information is part of the product's variants or metadata
+                  const productColors = product.variants.edges.flatMap(
+                    (variantEdge) => {
+                      const options = variantEdge.node.options.edges;
+                      return options
+                        .filter(
+                          (option) =>
+                            option.node.displayName.toLowerCase() === "color"
+                        ) // Adjust "color" as per your GraphQL schema
+                        .flatMap((option) =>
+                          option.node.values.edges.map(
+                            (valueEdge) => valueEdge.node.label
+                          )
+                        );
+                    }
+                  );
+
+                  // Join colors for the data-color attribute
+                  const colorString = productColors.join(",").toLowerCase();
+
                   return `
-                    <div class="scroll-image-container">
+                    <div class="scroll-image-container" data-color="${colorString}">
                       <div class="filter-slider-product-image">
                         <div class="filter-slider-product-name">${productName}</div>
                         <img src="${productImage}" alt="${productName}" class="product-image" data-images='${JSON.stringify(
@@ -281,7 +320,7 @@ export default class ProductConfigurator extends PageManager {
                   )}' />
                       </div>
                     </div>
-                  `;
+    `;
                 })
                 .join("");
 
@@ -320,7 +359,7 @@ export default class ProductConfigurator extends PageManager {
 
               // Recursively fetch products for subcategories
               if (category.children && category.children.length > 0) {
-                console.log(`Processing subcategories for: ${category.name}`);
+                // console.log(`Processing subcategories for: ${category.name}`);
 
                 const subcategoryPromises = category.children.map(
                   (childCategory) =>
@@ -335,13 +374,55 @@ export default class ProductConfigurator extends PageManager {
               return true; // Current category has products
             })
             .catch((error) => {
-              console.error(
-                `Error processing category ${category.name}:`,
-                error
-              );
+              // console.error(
+              //   `Error processing category ${category.name}:`,
+              //   error
+              // );
               return false;
             });
         };
+
+        document.querySelectorAll(".color-filter").forEach((colorFilter) => {
+          colorFilter.addEventListener("click", (event) => {
+            const selectedColor = event.target
+              .getAttribute("data-color")
+              .toLowerCase();
+            console.log("Selected Color:", selectedColor);
+
+            const allColumns = document.querySelectorAll(
+              ".scroll-image-column"
+            );
+            allColumns.forEach((column) => {
+              const productContainers = column.querySelectorAll(
+                ".scroll-image-container"
+              );
+
+              productContainers.forEach((container) => {
+                const containerColors =
+                  container.getAttribute("data-color")?.split(",") || [];
+
+                const isMatchingColor = containerColors.includes(selectedColor);
+
+                console.log(
+                  `Checking container color (${containerColors}) against selected color (${selectedColor}): ${isMatchingColor}`
+                );
+
+                container.style.display = isMatchingColor ? "block" : "none";
+              });
+            });
+
+            // Reinitialize Slick Slider if necessary
+            const parentContainer = document.querySelector(
+              ".filter-slider-col-container.cm-category-append-section"
+            );
+            if (typeof $ !== "undefined" && $.fn.slick) {
+              $(parentContainer).slick("unslick");
+              $(parentContainer).slick();
+            } else {
+              console.error("Slick Slider not found or not loaded.");
+            }
+          });
+        });
 
         // Fetch products for main categories
         const categoryPromises = categoryTree.map((category, index) =>
@@ -349,19 +430,19 @@ export default class ProductConfigurator extends PageManager {
         );
 
         Promise.all(categoryPromises).then(() => {
-          console.log("Finished loading all categories.");
+          // console.log("Finished loading all categories.");
 
           // Reinitialize Slick Slider after content is added
           if (typeof $ !== "undefined" && $.fn.slick) {
             $(parentContainer).slick("unslick"); // Destroy previous instance if any
             $(parentContainer).slick(); // Reinitialize slider
           } else {
-            console.error("Slick Slider not found or not loaded.");
+            // console.error("Slick Slider not found or not loaded.");
           }
         });
       })
       .catch((error) => {
-        console.error("Error fetching category tree:", error);
+        // console.error("Error fetching category tree:", error);
       });
   }
 }
