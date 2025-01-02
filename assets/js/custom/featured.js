@@ -282,47 +282,44 @@ export default class ProductConfigurator extends PageManager {
 
               // Append product HTML to the column
               const productHTML = products
-                .map((productEdge) => {
-                  const product = productEdge.node;
-                  const productName = product.name;
-                  const productImages = product.images.edges.map(
-                    (imageEdge) => imageEdge.node.urlOriginal
+              .map((productEdge) => {
+                const product = productEdge.node;
+                const productName = product.name;
+
+                const productVariantImages = product.variants.edges.map((variantEdge) => {
+                  const variantImage =
+                    variantEdge.node.defaultImage?.urlOriginal || product.images.edges[0]?.node.urlOriginal || "";
+                  const colorOption = variantEdge.node.options.edges.find(
+                    (option) => option.node.displayName.toLowerCase() === "color"
                   );
+                  const colorLabel =
+                    colorOption?.node.values.edges[0]?.node.label.toLowerCase() || "default";
 
-                  const productImage = productImages[0] || "";
+                  return { color: colorLabel, image: variantImage };
+                });
 
-                  // Assuming color information is part of the product's variants or metadata
-                  const productColors = product.variants.edges.flatMap(
-                    (variantEdge) => {
-                      const options = variantEdge.node.options.edges;
-                      return options
-                        .filter(
-                          (option) =>
-                            option.node.displayName.toLowerCase() === "color"
-                        ) // Adjust "color" as per your GraphQL schema
-                        .flatMap((option) =>
-                          option.node.values.edges.map(
-                            (valueEdge) => valueEdge.node.label
-                          )
-                        );
-                    }
-                  );
+                // Create a mapping of colors to their respective images
+                const imagesMapping = JSON.stringify(
+                  productVariantImages.reduce((acc, { color, image }) => {
+                    acc[color] = image;
+                    return acc;
+                  }, {})
+                );
 
-                  // Join colors for the data-color attribute
-                  const colorString = productColors.join(",").toLowerCase();
+                const productImage = productVariantImages[0]?.image || "";
 
-                  return `
-                    <div class="scroll-image-container" data-color="${colorString}">
-                      <div class="filter-slider-product-image">
-                        <div class="filter-slider-product-name">${productName}</div>
-                        <img src="${productImage}" alt="${productName}" class="product-image" data-images='${JSON.stringify(
-                    productImages
-                  )}' />
-                      </div>
+                return `
+                  <div class="scroll-image-container" data-images='${imagesMapping}' data-color="${productVariantImages
+                  .map((item) => item.color)
+                  .join(",")}">
+                    <div class="filter-slider-product-image">
+                      <div class="filter-slider-product-name">${productName}</div>
+                      <img src="${productImage}" alt="${productName}" class="product-image" />
                     </div>
-    `;
-                })
-                .join("");
+                  </div>
+                `;
+              })
+              .join("");
 
               categoryColumn.innerHTML += productHTML;
               parentContainer.appendChild(categoryColumn);
@@ -388,29 +385,41 @@ export default class ProductConfigurator extends PageManager {
               .getAttribute("data-color")
               .toLowerCase();
             console.log("Selected Color:", selectedColor);
-
-            const allColumns = document.querySelectorAll(
-              ".scroll-image-column"
-            );
+          
+            const allColumns = document.querySelectorAll(".scroll-image-column");
             allColumns.forEach((column) => {
               const productContainers = column.querySelectorAll(
                 ".scroll-image-container"
               );
-
+          
               productContainers.forEach((container) => {
                 const containerColors =
                   container.getAttribute("data-color")?.split(",") || [];
-
+          
                 const isMatchingColor = containerColors.includes(selectedColor);
-
+          
                 console.log(
                   `Checking container color (${containerColors}) against selected color (${selectedColor}): ${isMatchingColor}`
                 );
-
-                container.style.display = isMatchingColor ? "block" : "none";
+          
+                if (isMatchingColor) {
+                  container.style.display = "block";
+          
+                  // Update the image based on the selected color
+                  const imagesMapping = JSON.parse(container.getAttribute("data-images"));
+                  const newImageSrc =
+                    imagesMapping[selectedColor] || imagesMapping["default"];
+          
+                  const imgElement = container.querySelector(".product-image");
+                  if (imgElement) {
+                    imgElement.src = newImageSrc;
+                  }
+                } else {
+                  container.style.display = "none";
+                }
               });
             });
-
+          
             // Reinitialize Slick Slider if necessary
             const parentContainer = document.querySelector(
               ".filter-slider-col-container.cm-category-append-section"
@@ -422,6 +431,7 @@ export default class ProductConfigurator extends PageManager {
               console.error("Slick Slider not found or not loaded.");
             }
           });
+          
         });
 
         // Fetch products for main categories
