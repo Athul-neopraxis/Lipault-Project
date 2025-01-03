@@ -3,7 +3,6 @@ import PageManager from "../theme/page-manager";
 export default class ProductConfigurator extends PageManager {
   constructor(context) {
     super(context);
-    // console.log("context", context);
     this.accesstoken = context.credential;
   }
 
@@ -13,8 +12,6 @@ export default class ProductConfigurator extends PageManager {
   }
 
   getVariants() {
-    // console.log("Access token:", this.accesstoken);
-
     fetch("/graphql", {
       method: "POST",
       credentials: "same-origin",
@@ -93,7 +90,7 @@ export default class ProductConfigurator extends PageManager {
               ".color-swatches-container"
             );
             if (colorContainer) {
-              colorContainer.innerHTML = ""; // Clear placeholder swatches
+              colorContainer.innerHTML = "";
 
               variant.colors.forEach((color, index) => {
                 const swatch = document.createElement("span");
@@ -152,7 +149,7 @@ export default class ProductConfigurator extends PageManager {
         });
       })
       .catch((error) => {
-        // console.error("Error fetching variants:", error);
+        console.error("Error fetching variants:", error);
       });
   }
 
@@ -188,10 +185,8 @@ export default class ProductConfigurator extends PageManager {
       .then((response) => response.json())
       .then((data) => {
         const categoryTree = data.data.site.categoryTree;
-        // console.log("Category Tree:", categoryTree);
 
         if (!categoryTree || categoryTree.length === 0) {
-          // console.error("Category tree is empty or undefined.");
           return;
         }
 
@@ -200,18 +195,11 @@ export default class ProductConfigurator extends PageManager {
           ".filter-slider-col-container.cm-category-append-section"
         );
         if (!parentContainer) {
-          // console.error(
-          //   "Parent container not found. Ensure the 'filter-slider-col-container cm-category-append-section' element exists."
-          // );
           return;
         }
 
         // Recursive function to fetch products for categories and subcategories
         const fetchProductsForCategory = (category, columnIndex) => {
-          // console.log(
-          //   `Processing category: ${category.name}, Column Index: ${columnIndex}`
-          // );
-
           return fetch("/graphql", {
             method: "POST",
             credentials: "same-origin",
@@ -282,82 +270,69 @@ export default class ProductConfigurator extends PageManager {
 
               // Append product HTML to the column
               const productHTML = products
-              .map((productEdge) => {
-                const product = productEdge.node;
-                const productName = product.name;
+                .map((productEdge) => {
+                  const product = productEdge.node;
+                  const productName = product.name;
 
-                const productVariantImages = product.variants.edges.map((variantEdge) => {
-                  const variantImage =
-                    variantEdge.node.defaultImage?.urlOriginal || product.images.edges[0]?.node.urlOriginal || "";
-                  const colorOption = variantEdge.node.options.edges.find(
-                    (option) => option.node.displayName.toLowerCase() === "color"
+                  const productVariantImages = product.variants.edges.map(
+                    (variantEdge) => {
+                      const variantImage =
+                        variantEdge.node.defaultImage?.urlOriginal ||
+                        product.images.edges[0]?.node.urlOriginal ||
+                        "";
+                      const colorOption = variantEdge.node.options.edges.find(
+                        (option) =>
+                          option.node.displayName.toLowerCase() === "color"
+                      );
+                      const colorLabel =
+                        colorOption?.node.values.edges[0]?.node.label.toLowerCase() ||
+                        "default";
+
+                      return { color: colorLabel, image: variantImage };
+                    }
                   );
-                  const colorLabel =
-                    colorOption?.node.values.edges[0]?.node.label.toLowerCase() || "default";
 
-                  return { color: colorLabel, image: variantImage };
-                });
+                  // Create a mapping of colors to their respective images
+                  const imagesMapping = JSON.stringify(
+                    productVariantImages.reduce((acc, { color, image }) => {
+                      acc[color] = image;
+                      return acc;
+                    }, {})
+                  );
 
-                // Create a mapping of colors to their respective images
-                const imagesMapping = JSON.stringify(
-                  productVariantImages.reduce((acc, { color, image }) => {
-                    acc[color] = image;
-                    return acc;
-                  }, {})
-                );
+                  const productImage = productVariantImages[0]?.image || "";
 
-                const productImage = productVariantImages[0]?.image || "";
-
-                return `
+                  return `
                   <div class="scroll-image-container" data-images='${imagesMapping}' data-color="${productVariantImages
-                  .map((item) => item.color)
-                  .join(",")}">
+                    .map((item) => item.color)
+                    .join(",")}">
                     <div class="filter-slider-product-image">
                       <div class="filter-slider-product-name">${productName}</div>
                       <img src="${productImage}" alt="${productName}" class="product-image" />
                     </div>
                   </div>
                 `;
-              })
-              .join("");
+                })
+                .join("");
 
               categoryColumn.innerHTML += productHTML;
               parentContainer.appendChild(categoryColumn);
 
               // Event listener for hover to change image
               categoryColumn.addEventListener("mouseover", (event) => {
-                const imgElement = event.target.closest("img");
-                if (imgElement) {
-                  const images = JSON.parse(
-                    imgElement.getAttribute("data-images")
-                  );
-                  if (images.length > 1) {
-                    const currentImageIndex = images.indexOf(imgElement.src);
-                    const nextImageIndex =
-                      (currentImageIndex + 1) % images.length;
-                    imgElement.src = images[nextImageIndex];
-                  }
+                if (event.currentTarget === categoryColumn) {
+                  categoryColumn.style.animationPlayState = "paused";
                 }
-                categoryColumn.style.animationPlayState = "paused";
               });
 
               categoryColumn.addEventListener("mouseout", (event) => {
-                const imgElement = event.target.closest("img");
-                if (imgElement) {
-                  const images = JSON.parse(
-                    imgElement.getAttribute("data-images")
-                  );
-                  if (images.length > 0) {
-                    imgElement.src = images[0]; // Reset to the first image
-                  }
+                if (event.currentTarget === categoryColumn) {
+                  categoryColumn.style.animationPlayState = "running";
                 }
-                categoryColumn.style.animationPlayState = "running";
               });
 
               // Recursively fetch products for subcategories
               if (category.children && category.children.length > 0) {
-                // console.log(`Processing subcategories for: ${category.name}`);
-
                 const subcategoryPromises = category.children.map(
                   (childCategory) =>
                     fetchProductsForCategory(childCategory, columnIndex + 1)
@@ -371,53 +346,59 @@ export default class ProductConfigurator extends PageManager {
               return true; // Current category has products
             })
             .catch((error) => {
-              // console.error(
-              //   `Error processing category ${category.name}:`,
-              //   error
-              // );
+              console.error(
+                `Error processing category ${category.name}:`,
+                error
+              );
               return false;
             });
         };
 
         document.querySelectorAll(".color-filter").forEach((colorFilter) => {
           colorFilter.addEventListener("click", (event) => {
-            const selectedColor = event.target.getAttribute("data-color").toLowerCase();
-            
+            const selectedColor = event.target
+              .getAttribute("data-color")
+              .toLowerCase();
+
             // Reset all filters to their default state
             document.querySelectorAll(".color-filter").forEach((filter) => {
               filter.classList.remove("selected");
               filter.style.color = ""; // Reset text color to default
               filter.style.backgroundColor = ""; // Reset background color
             });
-        
+
             // Set the clicked filter's text color and background
             event.target.classList.add("selected");
-            event.target.style.color = selectedColor;  // Change text color to match the filter's color
+            event.target.style.color = selectedColor; // Change text color to match the filter's color
 
-            const allColumns = document.querySelectorAll(".scroll-image-column");
+            const allColumns = document.querySelectorAll(
+              ".scroll-image-column"
+            );
             allColumns.forEach((column) => {
               const productContainers = column.querySelectorAll(
                 ".scroll-image-container"
               );
-          
+
               productContainers.forEach((container) => {
                 const containerColors =
                   container.getAttribute("data-color")?.split(",") || [];
-          
+
                 const isMatchingColor = containerColors.includes(selectedColor);
-          
+
                 console.log(
                   `Checking container color (${containerColors}) against selected color (${selectedColor}): ${isMatchingColor}`
                 );
-          
+
                 if (isMatchingColor) {
                   container.style.display = "block";
-          
+
                   // Update the image based on the selected color
-                  const imagesMapping = JSON.parse(container.getAttribute("data-images"));
+                  const imagesMapping = JSON.parse(
+                    container.getAttribute("data-images")
+                  );
                   const newImageSrc =
                     imagesMapping[selectedColor] || imagesMapping["default"];
-          
+
                   const imgElement = container.querySelector(".product-image");
                   if (imgElement) {
                     imgElement.src = newImageSrc;
@@ -427,7 +408,7 @@ export default class ProductConfigurator extends PageManager {
                 }
               });
             });
-          
+
             // Reinitialize Slick Slider if necessary
             const parentContainer = document.querySelector(
               ".filter-slider-col-container.cm-category-append-section"
@@ -439,7 +420,6 @@ export default class ProductConfigurator extends PageManager {
               console.error("Slick Slider not found or not loaded.");
             }
           });
-          
         });
 
         // Fetch products for main categories
@@ -448,19 +428,17 @@ export default class ProductConfigurator extends PageManager {
         );
 
         Promise.all(categoryPromises).then(() => {
-          // console.log("Finished loading all categories.");
-
           // Reinitialize Slick Slider after content is added
           if (typeof $ !== "undefined" && $.fn.slick) {
             $(parentContainer).slick("unslick"); // Destroy previous instance if any
             $(parentContainer).slick(); // Reinitialize slider
           } else {
-            // console.error("Slick Slider not found or not loaded.");
+            console.error("Slick Slider not found or not loaded.");
           }
         });
       })
       .catch((error) => {
-        // console.error("Error fetching category tree:", error);
+        console.error("Error fetching category tree:", error);
       });
   }
 }
