@@ -1015,6 +1015,17 @@
         "input_type" : "text"
       },
       {
+        "type" : "heading",
+        "content" : "i18n.subCategory"
+      },
+      {
+        "type" : "input",
+        "label": "i18n.AddSubCategoryId",
+        "force_reload": true,
+        "id" : "homepage_show_subcategory_bags",
+        "input_type" : "text"
+      },
+      {
         "type": "heading",
         "content": "i18n.Products"
       },
