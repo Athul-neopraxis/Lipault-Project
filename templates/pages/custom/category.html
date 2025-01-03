@@ -47,10 +47,11 @@
             <a href="{{../url}}">
               <img src="{{getImage ../image}}" alt="{{../image.alt}}"
                 class="category-image" />
-                <div class="category-name-img-div">
-                  <h2 class="category-name">{{../name}}</h2>
-                  <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
-                </div>  
+              <div class="category-name-img-div">
+                <h2 class="category-name">{{../name}}</h2>
+                <img src="{{cdn 'assets/img/greater-than-symbol.png'}}"
+                  alt="go">
+              </div>
             </div>
           </a>
         </div>
@@ -58,7 +59,29 @@
         {{/each}}
         {{/each}}
 
-        
+        {{#each categories }}
+        {{#each children}}
+        {{#each (split ../../theme_settings.homepage_show_subcategory_bags
+        ",")}}
+        {{#if (trim this) '==' ../id}}
+        <div class="columns small-6 medium-6 large-3 category-container">
+          <div class="category-item">
+            <a href="{{../url}}">
+              <img src="{{getImage ../image}}" alt="{{../image.alt}}"
+                class="category-image" />
+              <div class="category-name-img-div">
+                <h2 class="category-name">{{../name}}</h2>
+                <img src="{{cdn 'assets/img/greater-than-symbol.png'}}"
+                  alt="go">
+              </div>
+            </div>
+          </a>
+        </div>
+        {{/if}}
+        {{/each}}
+        {{/each}}
+        {{/each}}
+
         <div class="columns small-6 medium-6 large-3 category-container">
           <div class="ink-lab">
             <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
