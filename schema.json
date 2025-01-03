@@ -1004,6 +1004,17 @@
         "id": "carousel-play-pause-button-borderColor"
       },
       {
+        "type" : "heading",
+        "content" : "i18n.Category"
+      },
+      {
+        "type" : "input",
+        "label": "i18n.AddCategoryId",
+        "force_reload": true,
+        "id" : "homepage_show_category_bags",
+        "input_type" : "text"
+      },
+      {
         "type": "heading",
         "content": "i18n.Products"
       },

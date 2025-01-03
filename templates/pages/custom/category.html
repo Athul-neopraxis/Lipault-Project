@@ -1,6 +1,6 @@
 <div class="cm-bundle-builder-wrapper">
-    <p class="you-may-also-like-text">You may also like</p>
-    <div class="row you-may-also-like-section">
+  <p class="you-may-also-like-text">You may also like</p>
+  <div class="row you-may-also-like-section">
     <section class="slick-featured">
       <div class="slick-carousel" data-slick='{
         "centerMode": false,
@@ -38,49 +38,42 @@
           }
         ]
     }'>
-        {{#each categories}}
-          {{#unless @first}} 
-            <div class="columns small-6 medium-6 large-3 category-container">
-              <div class="category-item">
-                <a href="{{url}}">
-                  <img src="{{getImage image}}" alt="{{name}}" class="category-image">
-                  <div class="category-name-img-div">
-                    <h2 class="category-name">{{name}}</h2>
-                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
-                  </div>                  
-                </a>
-              </div>
-            </div>
-          {{/unless}}
-      
-          {{#each children}}
-            {{#if id "28"}}
-              <div class="columns small-6 medium-6 large-3 category-container">
-                <div class="category-item">
-                    <a href="{{url}}">
-                  <img src="{{getImage image}}" alt="{{name}}" class="category-image">
-                  <div class="category-name-img-div">
-                    <h2 class="category-name">{{name}}</h2>
-                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
-                  </div> 
-                </a>
-                </div>
-              </div>
-            {{/if}}
-          {{/each}}
-        {{/each}}
+
+        {{#each categories }}
+        {{#each (split ../theme_settings.homepage_show_category_bags ",")}}
+        {{#if (trim this) '==' ../id}}
         <div class="columns small-6 medium-6 large-3 category-container">
-            <div  class="ink-lab">
-                <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
-                    <img src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/ink-lab.jpg?t=1735799013" alt="Ink lab" class="ink-lab-image">
-                  <div class="category-name-img-div">
-                    <h2 class="category-name">in-store event</h2>
-                    <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
-                  </div>
-                </a>
+          <div class="category-item">
+            <a href="{{../url}}">
+              <img src="{{getImage ../image}}" alt="{{../image.alt}}"
+                class="category-image" />
+                <div class="category-name-img-div">
+                  <h2 class="category-name">{{../name}}</h2>
+                  <img src="{{cdn 'assets/img/greater-than-symbol.png'}}" alt="go">
+                </div>  
             </div>
+          </a>
+        </div>
+        {{/if}}
+        {{/each}}
+        {{/each}}
+
+        
+        <div class="columns small-6 medium-6 large-3 category-container">
+          <div class="ink-lab">
+            <a href="https://www.lipault.fr/en/ink-lab/ink_lab.html">
+              <img
+                src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/ink-lab.jpg?t=1735799013"
+                alt="Ink lab" class="ink-lab-image">
+              <div class="category-name-img-div">
+                <h2 class="category-name">in-store event</h2>
+                <img src="{{cdn 'assets/img/greater-than-symbol.png'}}"
+                  alt="go">
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
-    </section>
-  </div>
+  </section>
+</div>
