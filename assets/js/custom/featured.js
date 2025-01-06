@@ -216,6 +216,7 @@ export default class ProductConfigurator extends PageManager {
                         edges {
                           node {
                             name
+                            path
                             images {
                               edges {
                                 node {
@@ -273,6 +274,7 @@ export default class ProductConfigurator extends PageManager {
                 .map((productEdge) => {
                   const product = productEdge.node;
                   const productName = product.name;
+                  const productURL = product.path;
 
                   const productVariantImages = product.variants.edges.map(
                     (variantEdge) => {
@@ -307,7 +309,9 @@ export default class ProductConfigurator extends PageManager {
                     .map((item) => item.color)
                     .join(",")}">
                     <div class="filter-slider-product-image">
-                      <div class="filter-slider-product-name">${productName}</div>
+                      <div class="filter-slider-product-name">
+                        <a href="${productURL}">${productName}</a>
+                      </div>
                       <img src="${productImage}" alt="${productName}" class="product-image" />
                     </div>
                   </div>
