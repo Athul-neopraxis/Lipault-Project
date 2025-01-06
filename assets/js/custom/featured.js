@@ -68,7 +68,7 @@ export default class ProductConfigurator extends PageManager {
                 (valueEdge) => valueEdge.node.label
               )
             );
-            console.log("colors",colors);
+          console.log("colors", colors);
 
           const images = edge.node.variants.edges.map((variantEdge, index) => ({
             color: colors[index]?.toLowerCase(),
@@ -439,6 +439,14 @@ export default class ProductConfigurator extends PageManager {
             $(parentContainer).slick(); // Reinitialize slider
           } else {
             console.error("Slick Slider not found or not loaded.");
+          }
+
+          // Select the blue color filter by default
+          const blueColorFilter = document.querySelector(
+            '.color-filter[data-color="Blue"]'
+          );
+          if (blueColorFilter) {
+            blueColorFilter.click();
           }
         });
       })
