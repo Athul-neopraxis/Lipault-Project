@@ -68,6 +68,7 @@ export default class ProductConfigurator extends PageManager {
                 (valueEdge) => valueEdge.node.label
               )
             );
+            console.log("colors",colors);
 
           const images = edge.node.variants.edges.map((variantEdge, index) => ({
             color: colors[index]?.toLowerCase(),
