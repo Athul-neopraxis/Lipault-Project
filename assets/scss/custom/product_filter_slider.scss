@@ -67,14 +67,19 @@
   z-index: 10;
 }
 
+.filter-slider-product-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .filter-slider-product-name:hover {
   color: #fff !important;
   background: #1a1616 !important;
 }
 
-.filter-slider-product-name a:hover {
+.filter-slider-product-name:hover a {
   color: #fff !important;
-  background: #1a1616 !important;
+  background: none;
   text-decoration: none;
 }
 
