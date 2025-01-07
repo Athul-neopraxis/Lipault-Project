@@ -70,14 +70,18 @@
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.2;
-  margin-bottom: 5px;
+  margin-bottom: 0 !important;
 }
 
 .featured-product-name-price-container {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  min-height: 45px;
+  min-height: 35px;
+}
+
+.featured-card-title {
+  line-height: 0 !important;
 }
 
 .featured-card-title a {
@@ -87,7 +91,7 @@
   font-style: normal;
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.2;
+  line-height: 0 !important;
 }
 
 .featured-price {
@@ -102,6 +106,7 @@
   letter-spacing: 0;
   line-height: 1.2;
 }
+
 .card-img-container {
   max-width: 500px;
   height: 300px;
@@ -173,7 +178,7 @@ h3 {
   margin: 15px 0;
 }
 
-.more-swatches{
+.more-swatches {
   font-family: Poppins, Helvetica, Arial, sans-serif;
   margin: -8px 0 0 8px;
   font-size: 13px;
