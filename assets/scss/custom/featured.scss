@@ -170,7 +170,13 @@ h3 {
 .color-swatches-container {
   display: flex;
   gap: 5px;
-  margin-bottom: 15px;
+  margin: 15px 0;
+}
+
+.more-swatches{
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  margin: -8px 0 0 8px;
+  font-size: 13px;
 }
 
 .color-swatch {
