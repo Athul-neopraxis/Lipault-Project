@@ -94,17 +94,30 @@ export default class ProductConfigurator extends PageManager {
               colorContainer.innerHTML = "";
 
               variant.colors.forEach((color, index) => {
-                const swatch = document.createElement("span");
-                swatch.classList.add("color-swatch");
-                swatch.style.backgroundColor = color.toLowerCase();
-                swatch.title = color;
-                swatch.setAttribute("data-color-name", color);
-                swatch.setAttribute("data-index", index);
-                colorContainer.appendChild(swatch);
+                if (index < 3) {
+                  const swatch = document.createElement("span");
+                  swatch.classList.add("color-swatch");
+                  swatch.style.backgroundColor = color.toLowerCase();
+                  swatch.title = color;
+                  swatch.setAttribute("data-color-name", color);
+                  swatch.setAttribute("data-index", index);
+                  colorContainer.appendChild(swatch);
+                }
               });
+
+              // Add "numbers more" if there are more colors
+              if (variant.colors.length > 3) {
+                const remainingCount = variant.colors.length - 3;
+                const moreSwatches = document.createElement("span");
+                moreSwatches.classList.add("more-swatches");
+                moreSwatches.textContent = `+${remainingCount}`;
+
+                colorContainer.appendChild(moreSwatches);
+              }
             }
           }
         });
+
         const swatches = document.querySelectorAll(".color-swatch");
         swatches.forEach((swatch) => {
           swatch.addEventListener("click", function () {
