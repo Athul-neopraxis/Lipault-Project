@@ -68,7 +68,6 @@ export default class ProductConfigurator extends PageManager {
                 (valueEdge) => valueEdge.node.label
               )
             );
-          console.log("colors", colors);
 
           const images = edge.node.variants.edges.map((variantEdge, index) => ({
             color: colors[index]?.toLowerCase(),
@@ -402,10 +401,6 @@ export default class ProductConfigurator extends PageManager {
                   container.getAttribute("data-color")?.split(",") || [];
 
                 const isMatchingColor = containerColors.includes(selectedColor);
-
-                console.log(
-                  `Checking container color (${containerColors}) against selected color (${selectedColor}): ${isMatchingColor}`
-                );
 
                 if (isMatchingColor) {
                   container.style.display = "block";
