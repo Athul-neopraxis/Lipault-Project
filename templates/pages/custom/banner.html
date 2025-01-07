@@ -1,0 +1,46 @@
+<div class="slider">
+  <div class="slider-images mobile" id="slider-images-mobile">
+    <img
+      src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/banner-mobile.jpg?t=1736230906"
+      alt="Mobile Image 1"
+    />
+    <img
+      src="https://cdn11.bigcommerce.com/s-c238xodlw2/images/stencil/original/image-manager/banner-mobile.jpg?t=1736230906"
+      alt="Mobile Image 2"
+    />
+  </div>
+  <div class="slider-dots" id="slider-dots"></div>
+</div>
+
+<script>
+  const sliderImagesMobile = document.getElementById("slider-images-mobile");
+  const dotsContainer = document.getElementById("slider-dots");
+  const images = sliderImagesMobile.querySelectorAll("img");
+  const totalImages = images.length;
+
+  // Create hyphens dynamically
+  for (let i = 0; i < totalImages; i++) {
+    const hyphen = document.createElement("div");
+    hyphen.dataset.index = i;
+    if (i === 0) hyphen.classList.add("active"); // Set the first hyphen as active
+    dotsContainer.appendChild(hyphen);
+  }
+
+  const hyphens = dotsContainer.querySelectorAll("div");
+
+  // Function to update slider and hyphens
+  const updateSlider = (index) => {
+    const offset = -index * 100; // Calculate transform offset
+    sliderImagesMobile.style.transform = `translateX(${offset}%)`;
+    hyphens.forEach((hyphen) => hyphen.classList.remove("active"));
+    hyphens[index].classList.add("active");
+  };
+
+  // Add click event to hyphens
+  hyphens.forEach((hyphen) => {
+    hyphen.addEventListener("click", (e) => {
+      const index = parseInt(e.target.dataset.index);
+      updateSlider(index);
+    });
+  });
+</script>
