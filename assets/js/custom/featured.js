@@ -104,7 +104,6 @@ export default class ProductConfigurator extends PageManager {
                 }
               });
 
-              // Add "numbers more" if there are more colors
               if (variant.colors.length > 5) {
                 const remainingCount = variant.colors.length - 5;
                 const moreSwatches = document.createElement("span");
