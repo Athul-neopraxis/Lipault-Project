@@ -93,7 +93,7 @@ export default class ProductConfigurator extends PageManager {
               colorContainer.innerHTML = "";
 
               variant.colors.forEach((color, index) => {
-                if (index < 3) {
+                if (index < 5) {
                   const swatch = document.createElement("span");
                   swatch.classList.add("color-swatch");
                   swatch.style.backgroundColor = color.toLowerCase();
@@ -105,8 +105,8 @@ export default class ProductConfigurator extends PageManager {
               });
 
               // Add "numbers more" if there are more colors
-              if (variant.colors.length > 3) {
-                const remainingCount = variant.colors.length - 3;
+              if (variant.colors.length > 5) {
+                const remainingCount = variant.colors.length - 5;
                 const moreSwatches = document.createElement("span");
                 moreSwatches.classList.add("more-swatches");
                 moreSwatches.textContent = `+${remainingCount}`;

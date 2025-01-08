@@ -2,10 +2,6 @@ body {
   overflow-x: hidden;
 }
 
-::-webkit-scrollbar {
-  display: none;
-}
-
 .cm-bundle-builder-wrapper {
   padding-right: 20px;
   overflow: visible;
@@ -22,6 +18,12 @@ body {
   .cm-bundle-builder-wrapper {
     overflow: visible;
     padding: 10px;
+  }
+}
+
+@media (min-width: 1290px){
+  ::-webkit-scrollbar {
+    display: none;
   }
 }
 
